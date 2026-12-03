@@ -39,7 +39,7 @@ CREATE TABLE socketcero.tarjeta_grafica (
     codigo_componente varchar(7) primary key,
     vram double not null check (vram > 0),
     consumo_mw double not null check (consumo_mw > 0),
-    interfaz ENUM('PCI 3.0 x16', 'PCIe 4.0 x16', 'PCI 5.0 x16')not null,
+    interfaz ENUM('PCIe 3.0 x16', 'PCIe 4.0 x16', 'PCIe 5.0 x16')not null,
     FOREIGN KEY (codigo_componente) REFERENCES componente(codigo_componente) ON DELETE CASCADE
 );
 
@@ -47,6 +47,6 @@ CREATE TABLE socketcero.memoria_ram (
     codigo_componente varchar(7) primary key,
     capacidad_gb double not null check (capacidad_gb >= 1),
     velocidad_mhz double not null check (velocidad_mhz >= 512),
-    tipo_memoria ENUM('DDR1', 'DDR2', 'DDR3', 'DDR4', 'DDR5'),
+    tipo_memoria ENUM('DDR1', 'DDR2', 'DDR3', 'DDR4', 'DDR5') not null,
     FOREIGN KEY (codigo_componente) REFERENCES componente(codigo_componente) ON DELETE CASCADE
 );
