@@ -1,3 +1,4 @@
+-- DROP DATABASE IF EXISTS socketcero; -- USAR SOLO PARA TESTEO
 CREATE DATABASE IF NOT EXISTS socketcero;
 USE socketcero;
 
@@ -50,3 +51,23 @@ CREATE TABLE socketcero.memoria_ram (
     tipo_memoria ENUM('DDR1', 'DDR2', 'DDR3', 'DDR4', 'DDR5') not null,
     FOREIGN KEY (codigo_componente) REFERENCES componente(codigo_componente) ON DELETE CASCADE
 );
+
+-- datos de prueba
+-- proovedor inicial
+INSERT INTO proveedor VALUES ("100690670-2", "Chile Hardware Imports", "920563027");
+
+-- procesador
+INSERT INTO componente VALUES ("CPU-001", "Ryzen 5 5500", "AMD", 100000, 3, '20-07-2022', 'DISPONIBLE', "100690670-2");
+INSERT INTO procesador VALUES ("CPU-001", 4200, 6, "AM4");
+
+-- placa madre
+INSERT INTO componente VALUES ("MBD-001", "A520 M K V2", "GIGABYTE", 55000, 2, '25-10-2022', 'DISPONIBLE', "100690670-2");
+INSERT INTO placa_madre VALUES ("MBD-001", "AM4", 'DDR4', 'MICRO-ATX');
+
+-- tarjeta grafica
+INSERT INTO componente VALUES ("GPU-001", "RX 6600", "AMD", 250000, 3, '13-01-2022', 'DISPONIBLE', "100690670-2");
+INSERT INTO tarjeta_grafica VALUES ("GPU-001", 8, 75, 'PCIe 4.0 x16');
+
+-- memorias ram
+INSERT INTO componente VALUES ("RAM-001", "Kingston Fury DDR4", "Kingston", 75000, 10,'03-12-2018', 'EN REVISION',"100690670-2");
+INSERT INTO memoria_ram VALUES ("RAM-001", 8, 2400, 'DDR4');

@@ -8,6 +8,7 @@ module cl.duoc.socketcero {
     requires org.kordamp.bootstrapfx.core;
     requires eu.hansolo.tilesfx;
     requires java.sql;
+    requires mysql.connector.j;
 
     opens cl.duoc.socketcero to javafx.fxml;
     exports cl.duoc.socketcero;

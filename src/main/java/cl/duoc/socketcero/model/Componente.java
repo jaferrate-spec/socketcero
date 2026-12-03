@@ -10,7 +10,7 @@ public abstract class Componente implements Inventario {
     private int stock;
     private LocalDate fechaLanzamiento; //Le pregunte al profe por correo y me confirmo que hay que usar LocalDate
     private String estado; //Lo tuve que añadir a ultima hora cuando estaba revisando las clases y tuve que seguir lo de socketcero_bd.sql
-    private Proveedor proveedor; //Esta en una clase en el propio model
+    private Proveedor proveedor; // Esta en una clase en el propio model
 
     public Componente() {
     }
@@ -47,7 +47,7 @@ public abstract class Componente implements Inventario {
         }
         codigo = codigo.trim().toUpperCase();
         if (!codigo.matches("[A-Z]{3}-[0-9]{3}")) {
-            throw new IllegalArgumentException("El código debe tener el formato de 3 letras, guion y 3 números. Ejemplo: ABC-123.");
+            throw new IllegalArgumentException("El código debe tener el formato de 3 letras, guion y 3 números. Ejemplo: CPU-123 | GPU-123 | MBD-123 | RAM-123");
         }
         this.codigo = codigo;
     }
@@ -146,6 +146,7 @@ public abstract class Componente implements Inventario {
                 ", estado=" + estado +
                 '}';
     }
+
 
     public double calcularPrecioFinal(int cantidad) {
         if (cantidad <= 0) {
