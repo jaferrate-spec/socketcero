@@ -14,6 +14,7 @@ public class ComponenteRepository {
     // CRUD de proovedores
     // nota: se utiliza el throw para que el controller pueda mostrar un mensaje claro en la iu y no un mensaje de error
     // nota 2: el connection está dentro del try, esto ya que en este repositorio se llama a a sus metodos, esto sobrescribe la conexiones y la cierra antes, se pone dentro del try para manejar la memoria (recomendado por intellij)
+    // la conexion se cierra al terminar el try, asi q no se tiene que hacer el .close
     public ArrayList<Proveedor> obtenerProveedores() throws SQLException {
         ArrayList<Proveedor> proveedores = new ArrayList<>();
         try (Connection cone = new Conexion().getCone()) {
@@ -42,7 +43,7 @@ public class ComponenteRepository {
         return proveedores;
     }
 
-    public Proveedor obtenerProovedor(String rut) throws SQLException {
+    public Proveedor obtenerProveedor(String rut) throws SQLException {
         Proveedor p = null;
 
         try (Connection cone = new Conexion().getCone()) {
@@ -70,7 +71,7 @@ public class ComponenteRepository {
         return p;
     }
 
-    public boolean eliminarProovedor(String rut) throws SQLException {
+    public boolean eliminarProveedor(String rut) throws SQLException {
         boolean resp = false;
 
         try (Connection cone = new Conexion().getCone()) {
@@ -118,13 +119,12 @@ public class ComponenteRepository {
         try (Connection cone = new Conexion().getCone()) {
 
             String sql = """
-                    UPDATE proveedor SET rut_proveedor = ?, razon_social = ?, telefono_contacto = ? WHERE rut_proveedor = ?
+                    UPDATE proveedor SET razon_social = ?, telefono_contacto = ? WHERE rut_proveedor = ?
                     """;
             PreparedStatement ps = cone.prepareStatement(sql);
-            ps.setString(4, p.getRut());
-            ps.setString(1, p.getRut());
-            ps.setString(2, p.getRazonSocial());
-            ps.setInt(3, p.getTelefono());
+            ps.setString(3, p.getRut());
+            ps.setString(1, p.getRazonSocial());
+            ps.setInt(2, p.getTelefono());
 
             int respuestaBd = ps.executeUpdate();
             if (respuestaBd == 1) {
@@ -163,7 +163,12 @@ public class ComponenteRepository {
 
     public boolean agregarComponente(Componente c) throws SQLException {
         boolean resp = false;
-        try (Connection cone = new Conexion().getCone()) {
+        try (Connection cone = new Conexion().getCone() ) {
+            // comprobacion de los limites de inventario
+            if (!cumpleRestriccionActivo(c)) {
+                throw new SQLException("No se pueden agregar más instancias activas del tipo de componente.");
+            }
+
             // aca se inserta la tabla padre (componente)
             String sql = """
                     INSERT INTO componente VALUES (?, ?, ?, ?, ?, ?, ?, ?)
@@ -175,7 +180,7 @@ public class ComponenteRepository {
             ps.setDouble(4, c.getPrecio());
             ps.setInt(5, c.getStock());
             ps.setDate(6, Date.valueOf(c.getFechaLanzamiento())); // nota: se transforma el localDate a Date para que jdbc pueda pasar el dato
-            ps.setString(7, c.getEstado());
+            ps.setString(7, c.getEstado()); // nota: segun el enunciado del examen, el estado al registrar debe ser el incial(ingresado), esto se maneja en el controller
             ps.setString(8, c.getProveedor().getRut());
 
             // vemos si se crearon las filas, lo mismo que en el agregar del proveedor
@@ -198,9 +203,6 @@ public class ComponenteRepository {
                 int filasCreadas_ram = ps_ram.executeUpdate();
                 if (filasCreadas_ram == 1) { // aca si puede ponerse verdadero al completar
                     resp = true;
-                } else {
-                    // si no se pudo agregar, tambien se elimina usando el mismo metodo del repo
-                    eliminarComponente(c.getCodigo());
                 }
             } else if (c instanceof Procesador cpu) {
                 String sql_cpu = """
@@ -215,8 +217,6 @@ public class ComponenteRepository {
                 int filasCreadas_cpu = ps_cpu.executeUpdate();
                 if (filasCreadas_cpu == 1) {
                     resp = true;
-                } else {
-                    eliminarComponente(c.getCodigo());
                 }
             } else if (c instanceof TarjetaGrafica gpu) {
                 String sql_gpu = """
@@ -231,8 +231,6 @@ public class ComponenteRepository {
                 int filasCreadas_gpu = ps_gpu.executeUpdate();
                 if (filasCreadas_gpu == 1) {
                     resp = true;
-                } else {
-                    eliminarComponente(c.getCodigo());
                 }
             } else if (c instanceof PlacaMadre pm) {
                 String sql_placa = """
@@ -247,8 +245,6 @@ public class ComponenteRepository {
                 int filasCreadas_placa = ps_placa.executeUpdate();
                 if (filasCreadas_placa == 1) {
                     resp = true;
-                } else {
-                    eliminarComponente(c.getCodigo());
                 }
             }
         } catch (SQLException ex) {
@@ -261,32 +257,26 @@ public class ComponenteRepository {
     public boolean modificarComponente(Componente c) throws SQLException {
         boolean resp = false;
         try (Connection cone = new Conexion().getCone()) {
-
-            // aca se inserta la tabla padre (componente)
             String sql = """
                     UPDATE componente 
-                    SET codigo_componente = ?, nombre = ?, marca = ?, precio = ?, stock = ?, fecha_lanzamiento = ?, estado = ?, rut_proveedor = ? 
+                    SET nombre = ?, marca = ?, precio = ?, stock = ?, fecha_lanzamiento = ?, estado = ?, rut_proveedor = ? 
                     WHERE codigo_componente = ?
                     """;
             PreparedStatement ps = cone.prepareStatement(sql);
-            ps.setString(9, c.getCodigo()); // se entrega el cod para SOLO modificar el componente INDICADO
-            ps.setString(1, c.getCodigo());
-            ps.setString(2, c.getNombre());
-            ps.setString(3, c.getMarca());
-            ps.setDouble(4, c.getPrecio());
-            ps.setInt(5, c.getStock());
-            ps.setDate(6, Date.valueOf(c.getFechaLanzamiento()));
-            ps.setString(7, c.getEstado());
-            ps.setString(8, c.getProveedor().getRut());
+            ps.setString(8, c.getCodigo());
+            ps.setString(1, c.getNombre());
+            ps.setString(2, c.getMarca());
+            ps.setDouble(3, c.getPrecio());
+            ps.setInt(4, c.getStock());
+            ps.setDate(5, Date.valueOf(c.getFechaLanzamiento()));
+            ps.setString(6, c.getEstado());
+            ps.setString(7, c.getProveedor().getRut());
 
-            // vemos si se crearon las filas, lo mismo que en el agregar del proveedor
             int filasModificadas = ps.executeUpdate();
             if (filasModificadas != 1) {
-                // si no se pudo agregar la clase padre, no se agregan las demas y devuelve falso altiro (termina la ejecución del metodo)
                 return resp;
             }
 
-            // aca se diferencia entre los tipos de clase, para registrar las tablas herederas o hijas
             if (c instanceof MemoriaRam ram) {
                 String sql_ram = """
                         UPDATE memoria_ram 
@@ -300,7 +290,7 @@ public class ComponenteRepository {
                 ps_ram.setDouble(3, ram.getVelocidadMhz());
                 ps_ram.setString(4, ram.getTipoMemoriaRam());
                 int filasModificadas_ram = ps_ram.executeUpdate();
-                if (filasModificadas_ram == 1) { // aca si puede ponerse verdadero al completar
+                if (filasModificadas_ram == 1) {
                     resp = true;
                 }
 
@@ -357,7 +347,7 @@ public class ComponenteRepository {
                 }
             }
         } catch (SQLException ex) {
-            throw new SQLException("No se ha podido registrar el componente, intente nuevamente más tarde (Error de Base de Datos)");
+            throw new SQLException("No se ha podido modificar el componente, intente nuevamente más tarde (Error de Base de Datos)");
         }
 
         return resp;
@@ -445,7 +435,7 @@ public class ComponenteRepository {
                         String socket = rs_cpu.getString(3);
 
                         // crear objeto y agregar a lista
-                        c = new Procesador(codigo, nombre, marca, precio, stock, fecha_lanzamiento, estado, obtenerProovedor(rut_proveedor), frecuencia_mhz, cantidad_nucleos, socket);
+                        c = new Procesador(codigo, nombre, marca, precio, stock, fecha_lanzamiento, estado, obtenerProveedor(rut_proveedor), frecuencia_mhz, cantidad_nucleos, socket);
                         componentes.add(c);
                     }
                 } else if (tipo.equalsIgnoreCase("placa_madre") && (tipo_solicitado.equalsIgnoreCase("todos") || tipo_solicitado.equalsIgnoreCase("placa_madre"))) {
@@ -463,7 +453,7 @@ public class ComponenteRepository {
                         String tipo_memoria = rs_placa.getString(2);
                         String tamanio = rs_placa.getString(3);
 
-                        c = new PlacaMadre(codigo, nombre, marca, precio, stock, fecha_lanzamiento, estado, obtenerProovedor(rut_proveedor), socket, tipo_memoria, tamanio);
+                        c = new PlacaMadre(codigo, nombre, marca, precio, stock, fecha_lanzamiento, estado, obtenerProveedor(rut_proveedor), socket, tipo_memoria, tamanio);
                         componentes.add(c);
                     }
                 } else if (tipo.equalsIgnoreCase("tarjeta_grafica") && (tipo_solicitado.equalsIgnoreCase("todos") || tipo_solicitado.equalsIgnoreCase("tarjeta_grafica"))) {
@@ -481,7 +471,7 @@ public class ComponenteRepository {
                         double consumo_mw = rs_gpu.getDouble(2);
                         String interfaz = rs_gpu.getString(3);
 
-                        c = new TarjetaGrafica(codigo, nombre, marca, precio, stock, fecha_lanzamiento, estado, obtenerProovedor(rut_proveedor), vram, consumo_mw, interfaz);
+                        c = new TarjetaGrafica(codigo, nombre, marca, precio, stock, fecha_lanzamiento, estado, obtenerProveedor(rut_proveedor), vram, consumo_mw, interfaz);
                         componentes.add(c);
                     }
                 } else if (tipo.equalsIgnoreCase("memoria_ram") && (tipo_solicitado.equalsIgnoreCase("todos") || tipo_solicitado.equalsIgnoreCase("memoria_ram"))) {
@@ -498,7 +488,7 @@ public class ComponenteRepository {
                         double velocidad_mhz = rs_ram.getDouble(2);
                         String tipo_memoria = rs_ram.getString(3);
 
-                        c = new MemoriaRam(codigo, nombre, marca, precio, stock, fecha_lanzamiento, estado, obtenerProovedor(rut_proveedor), capacidad_gb, velocidad_mhz, tipo_memoria);
+                        c = new MemoriaRam(codigo, nombre, marca, precio, stock, fecha_lanzamiento, estado, obtenerProveedor(rut_proveedor), capacidad_gb, velocidad_mhz, tipo_memoria);
                         componentes.add(c);
                     }
                 }
@@ -586,7 +576,7 @@ public class ComponenteRepository {
                         String socket = rs_cpu.getString(3);
 
                         // crear objeto y agregar a lista
-                        c = new Procesador(codigo, nombre, marca, precio, stock, fecha_lanzamiento, estado, obtenerProovedor(rut_proveedor), frecuencia_mhz, cantidad_nucleos, socket);
+                        c = new Procesador(codigo, nombre, marca, precio, stock, fecha_lanzamiento, estado, obtenerProveedor(rut_proveedor), frecuencia_mhz, cantidad_nucleos, socket);
                     }
                 } else if (tipo.equalsIgnoreCase("placa_madre")) {
                     String sql_placa = """
@@ -603,7 +593,7 @@ public class ComponenteRepository {
                         String tipo_memoria = rs_placa.getString(2);
                         String tamanio = rs_placa.getString(3);
 
-                        c = new PlacaMadre(codigo, nombre, marca, precio, stock, fecha_lanzamiento, estado, obtenerProovedor(rut_proveedor), socket, tipo_memoria, tamanio);
+                        c = new PlacaMadre(codigo, nombre, marca, precio, stock, fecha_lanzamiento, estado, obtenerProveedor(rut_proveedor), socket, tipo_memoria, tamanio);
                     }
                 } else if (tipo.equalsIgnoreCase("tarjeta_grafica")) {
                     String sql_gpu = """
@@ -620,7 +610,7 @@ public class ComponenteRepository {
                         double consumo_mw = rs_gpu.getDouble(2);
                         String interfaz = rs_gpu.getString(3);
 
-                        c = new TarjetaGrafica(codigo, nombre, marca, precio, stock, fecha_lanzamiento, estado, obtenerProovedor(rut_proveedor), vram, consumo_mw, interfaz);
+                        c = new TarjetaGrafica(codigo, nombre, marca, precio, stock, fecha_lanzamiento, estado, obtenerProveedor(rut_proveedor), vram, consumo_mw, interfaz);
                     }
                 } else if (tipo.equalsIgnoreCase("memoria_ram")) {
                     String sql_ram = """
@@ -636,7 +626,7 @@ public class ComponenteRepository {
                         double velocidad_mhz = rs_ram.getDouble(2);
                         String tipo_memoria = rs_ram.getString(3);
 
-                        c = new MemoriaRam(codigo, nombre, marca, precio, stock, fecha_lanzamiento, estado, obtenerProovedor(rut_proveedor), capacidad_gb, velocidad_mhz, tipo_memoria);
+                        c = new MemoriaRam(codigo, nombre, marca, precio, stock, fecha_lanzamiento, estado, obtenerProveedor(rut_proveedor), capacidad_gb, velocidad_mhz, tipo_memoria);
                     }
                 }
 
@@ -646,5 +636,78 @@ public class ComponenteRepository {
         }
 
         return c;
+    }
+
+
+    // validaciones (variante R3)
+    // limites por tipo de componente (en ficha): 10 cpu, 10 placas, 10 gpu y 15 ram
+    // entiendase activo como ingresado, en revision o disponible. vendido no se considera como un componente activo
+    private int contarComponentesActivos(Componente c) throws SQLException {
+        int cantidad = 0;
+
+        try (Connection cone = new Conexion().getCone()) {
+            String tipo = "";
+
+            // aca sacamos el tipo para ver que tabla consultamos
+            if (c instanceof Procesador) {
+                tipo = "procesador";
+            } else if (c instanceof PlacaMadre) {
+                tipo = "placa_madre";
+            } else if (c instanceof TarjetaGrafica) {
+                tipo = "tarjeta_grafica";
+            } else if (c instanceof MemoriaRam) {
+                tipo = "memoria_ram";
+            }
+
+            // la consulta es basicamente, contar los resultados comparando el atributo estado del padre con los descendientes
+            // %s tabla es para pasar la tabla con el string format, insertarla en el string y el tabla al lado es para hacerla variable en la misma consulta
+            String sql = String.format("""
+                SELECT COUNT(*)
+                FROM %s tabla
+                INNER JOIN componente c ON tabla.codigo_componente = c.codigo_componente
+                WHERE c.estado <> 'VENDIDO'
+            """, tipo);
+
+            PreparedStatement ps = cone.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+
+            cantidad = rs.getInt(1); //obtenemos la cantidad q es el primer y unico atributo q devuelve (porque solo devolvemos un count(*))
+
+        } catch (Exception e) {
+            throw new SQLException("Hubo un error al revisa los componentes necesarios (Error de base de datos");
+        }
+
+        return cantidad;
+    }
+
+    // metodo agregado para no tener que escribirlo dos veces en los dos metodos
+    private boolean cumpleRestriccionActivo(Componente c) throws SQLException {
+        boolean resp = false;
+
+        try {
+            int cantidad = contarComponentesActivos(c);
+
+            if (c instanceof Procesador) {
+                if (cantidad < 10) {
+                    resp = true;
+                }
+            } else if (c instanceof PlacaMadre) {
+                if (cantidad < 10) {
+                    resp = true;
+                }
+            } else if (c instanceof TarjetaGrafica) {
+                if (cantidad < 10) {
+                    resp = true;
+                }
+            } else if (c instanceof MemoriaRam) {
+                if (cantidad < 15) {
+                    resp = true;
+                }
+            }
+        } catch (SQLException ex) {
+            throw new SQLException( ex.getMessage() ); // el mensaje se define antes en el metodo de arriba
+        }
+
+        return resp;
     }
 }
