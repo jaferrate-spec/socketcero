@@ -1,6 +1,6 @@
 # SocketCero
 
-Socket cero es una tienda de hardware (componentes para PC) de origen chileno, este programa es su software de administración de stock y contacto para proovedores de componentes.
+Socket cero es una tienda de hardware (componentes para PC) de origen chileno, este programa es su software de administración de stock y contacto para proveedores de componentes.
 
 ## Stack tecnologico
 
