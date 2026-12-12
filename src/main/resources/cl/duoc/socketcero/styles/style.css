@@ -1,0 +1,111 @@
+.paneEncabezado {
+    -fx-background-color: #0F1B3D;
+    -fx-pref-width: 1200px;
+    -fx-pref-height: 134;
+    -fx-font-family: "Dubai";
+}
+
+.labelEncabezado {
+    -fx-font-size: 48px;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-text-alignment: center;
+}
+
+.buttonEncabezado {
+    -fx-pref-width: 232px;
+    -fx-pref-height: 65px;
+    -fx-border-color: transparent;
+    -fx-border-radius: 0px;
+    -fx-background-radius: 0px;
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #1C0707;
+    -fx-font-size: 20px;
+    -fx-font-weight: semibold;
+    -fx-font-family: "Dubai";
+}
+
+
+.labelSeccion {
+    -fx-text-fill: #0F1B3D;
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+}
+
+.labelSeccionDescripcion {
+    -fx-text-fill: #6D6D6D;
+    -fx-font-size: 19px;
+}
+
+.labelSubSeccion {
+    -fx-text-fill: #0F1B3D;
+    -fx-font-size: 24px;
+}
+
+.paneSubSeccion {
+    -fx-background-color: #FFFFFF;
+}
+
+.paneContenido {
+    -fx-background-color: #D9D9D9;
+    -fx-fill: #D9D9D9;
+    -fx-font-family: "Dubai";
+}
+
+.labelIndicadorSubSeccion {
+    -fx-text-fill: #0F1B3D;
+    -fx-font-size: 86px;
+    -fx-font-weight: bold;
+}
+
+.labelNombreComponenteIndicador {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+/* aca no estaba seguro de como modificar el progress bar, asi que asi lo deje */
+.progressBarStockAlcanzado {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-border-radius: 0;
+    -fx-padding: 0;
+    -fx-pref-height: 16px;
+    -fx-min-height: 16px;
+    -fx-max-height: 16px;
+}
+
+.progressBarStockAlcanzado > .track {
+    -fx-background-color: #D9D9D9;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-border-radius: 0;
+}
+
+.progressBarStockAlcanzado > .bar {
+    -fx-background-color: #1F2937;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-border-radius: 0;
+    -fx-padding: 0;
+}
+
+.labelIndicadoresPie {
+    -fx-font-family: "Dubai";
+    -fx-font-size: 18px;
+    -fx-font-weight: normal;
+    -fx-text-fill: #595959;
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.labelIndicadoresPie > .text {
+    -fx-font-smoothing-type: gray;
+}

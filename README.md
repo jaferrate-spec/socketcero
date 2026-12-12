@@ -4,7 +4,7 @@ Socket cero es una tienda de hardware (componentes para PC) de origen chileno, e
 
 ## Stack tecnologico
 
-- Java (JDK 27)
+- Java (JDK 25)
 - JavaFX
 - JDBC
 - MySQL

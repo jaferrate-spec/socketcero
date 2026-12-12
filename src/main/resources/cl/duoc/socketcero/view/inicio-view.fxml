@@ -1,45 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.text.*?>
-<?import javafx.scene.control.*?>
 <?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="540.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
-   <children>
-      <Pane layoutX="21.0" layoutY="14.0" prefHeight="179.0" prefWidth="553.0" style="-fx-border-color: black;">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="960.0" prefWidth="1200.0" stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
+   <top>
+      <Pane prefHeight="200.0" prefWidth="200.0" styleClass="paneEncabezado" BorderPane.alignment="CENTER">
          <children>
-            <Label layoutX="20.0" layoutY="128.0" text="Total elementos registrados" />
-            <Label layoutX="20.0" layoutY="92.0" text="Suma valores calculados" />
-            <Label layoutX="20.0" layoutY="56.0" text="Total proveedores registrados" />
-            <Label layoutX="14.0" layoutY="14.0" text="Valores Actuales">
+            <Label layoutX="33.0" layoutY="25.0" styleClass="labelEncabezado" text="Socket Cero">
                <font>
-                  <Font name="System Bold" size="21.0" />
+                  <Font name="Cambria Math" size="12.0" />
                </font>
             </Label>
+            <Button layoutX="451.0" layoutY="35.0" mnemonicParsing="false" styleClass="buttonEncabezado" text="Inicio" />
+            <Button layoutX="695.0" layoutY="35.0" mnemonicParsing="false" styleClass="buttonEncabezado" text="Componentes" />
+            <Button layoutX="938.0" layoutY="35.0" mnemonicParsing="false" styleClass="buttonEncabezado" text="Proveedores" />
          </children>
       </Pane>
-      <Pane layoutX="24.0" layoutY="270.0" prefHeight="252.0" prefWidth="553.0" style="-fx-border-color: black;">
+   </top>
+   <center>
+      <Pane prefHeight="200.0" prefWidth="200.0" styleClass="paneContenido" BorderPane.alignment="CENTER">
          <children>
-            <Label layoutX="16.0" layoutY="136.0" text="Tarjetas Graficas" />
-            <Label layoutX="14.0" layoutY="90.0" text="Placas Madre" />
-            <Label layoutX="14.0" layoutY="45.0" text="Procesadores" />
-            <Label layoutX="14.0" layoutY="14.0" text="Capacidad de Inventario">
-               <font>
-                  <Font name="System Bold" size="21.0" />
-               </font>
-            </Label>
-            <ProgressBar layoutX="14.0" layoutY="72.0" prefWidth="200.0" progress="0.5" />
-            <ProgressBar layoutX="14.0" layoutY="109.0" prefWidth="200.0" progress="0.5" />
-            <ProgressBar layoutX="14.0" layoutY="153.0" prefWidth="200.0" progress="0.5" />
-            <ProgressBar layoutX="16.0" layoutY="197.0" prefWidth="200.0" progress="1.0" />
-            <Label layoutX="18.0" layoutY="180.0" text="Memorias RAM" />
-            <Label layoutX="225.0" layoutY="73.0" text="5/10" />
-            <Label layoutX="225.0" layoutY="110.0" text="5/10" />
-            <Label layoutX="225.0" layoutY="154.0" text="5/10" />
-            <Label layoutX="225.0" layoutY="198.0" text="15/15" />
+            <Label layoutX="19.0" layoutY="14.0" styleClass="labelSeccion" text="Resumen de inventario" />
+            <Label layoutX="23.0" layoutY="70.0" styleClass="labelSeccionDescripcion" text="Estado de componentes y proveedores" />
+            <Pane layoutX="23.0" layoutY="120.0" prefHeight="288.0" prefWidth="342.0" styleClass="paneSubSeccion">
+               <children>
+                  <Label layoutX="14.0" layoutY="7.0" styleClass="labelSubSeccion" text="Proveedores" />
+                  <Label layoutX="148.0" layoutY="76.0" styleClass="labelIndicadorSubSeccion" text="0" />
+               </children>
+            </Pane>
+            <Pane layoutX="397.0" layoutY="120.0" prefHeight="288.0" prefWidth="776.0" styleClass="paneSubSeccion">
+               <children>
+                  <Label layoutX="14.0" layoutY="7.0" styleClass="labelSubSeccion" text="Componentes" />
+                  <Label layoutX="148.0" layoutY="76.0" styleClass="labelIndicadorSubSeccion" text="0" />
+                  <Label layoutX="365.0" layoutY="7.0" styleClass="labelSubSeccion" text="Valor Total" />
+                  <Label layoutX="583.0" layoutY="76.0" styleClass="labelIndicadorSubSeccion" text="0" />
+               </children>
+            </Pane>
+            <Pane layoutX="24.0" layoutY="436.0" prefHeight="303.0" prefWidth="1150.0" styleClass="paneSubSeccion">
+               <children>
+                  <Label layoutX="7.0" layoutY="7.0" prefHeight="44.0" prefWidth="134.0" styleClass="labelSubSeccion" text="Stock Actual" />
+                  <Label layoutX="14.0" layoutY="51.0" prefHeight="44.0" prefWidth="123.0" styleClass="labelNombreComponenteIndicador" text="Procesadores" />
+                  <Label layoutX="13.0" layoutY="88.0" prefHeight="44.0" prefWidth="123.0" styleClass="labelNombreComponenteIndicador" text="Placa Madre" />
+                  <Label layoutX="13.0" layoutY="127.0" prefHeight="44.0" prefWidth="146.0" styleClass="labelNombreComponenteIndicador" text="Tarjetas Gráficas" />
+                  <Label layoutX="13.0" layoutY="167.0" prefHeight="44.0" prefWidth="123.0" styleClass="labelNombreComponenteIndicador" text="Memorias RAM" />
+                  <ProgressBar layoutX="159.0" layoutY="65.0" maxHeight="18.0" prefHeight="18.0" prefWidth="704.0" progress="0.0" styleClass="progressBarStockAlcanzado" />
+                  <ProgressBar layoutX="159.0" layoutY="102.0" maxHeight="18.0" prefHeight="18.0" prefWidth="704.0" progress="0.0" styleClass="progressBarStockAlcanzado" />
+                  <ProgressBar layoutX="159.0" layoutY="144.0" maxHeight="18.0" prefHeight="18.0" prefWidth="704.0" progress="0.0" styleClass="progressBarStockAlcanzado" />
+                  <ProgressBar layoutX="159.0" layoutY="181.0" maxHeight="18.0" prefHeight="18.0" prefWidth="704.0" progress="0.0" styleClass="progressBarStockAlcanzado" />
+               </children>
+            </Pane>
+            <Label layoutX="24.0" layoutY="772.0" styleClass="labelIndicadoresPie" text="Stock -0 " />
+            <Label layoutX="121.0" layoutY="772.0" styleClass="labelIndicadoresPie" text="Valor Total - $0" />
          </children>
       </Pane>
-   </children>
-</Pane>
+   </center>
+</BorderPane>
