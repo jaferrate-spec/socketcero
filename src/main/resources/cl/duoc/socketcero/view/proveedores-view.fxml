@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.text.*?>
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane maxHeight="960" maxWidth="1200" minHeight="960" minWidth="1200" prefHeight="960.0" prefWidth="1200.0" stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
+    <top>
+        <Pane prefHeight="200.0" prefWidth="200.0" styleClass="paneEncabezado" BorderPane.alignment="CENTER">
+            <children>
+                <Label layoutX="33.0" layoutY="25.0" styleClass="labelEncabezado" text="Socket Cero">
+                    <font>
+                        <Font name="Cambria Math" size="12.0" />
+                    </font>
+                </Label>
+                <Button layoutX="451.0" layoutY="35.0" mnemonicParsing="false" styleClass="buttonEncabezado" text="Inicio" />
+                <Button layoutX="695.0" layoutY="35.0" mnemonicParsing="false" styleClass="buttonEncabezado" text="Componentes" />
+                <Button layoutX="938.0" layoutY="35.0" mnemonicParsing="false" styleClass="buttonEncabezado" text="Proveedores" />
+            </children>
+        </Pane>
+    </top>
+    <center>
+        <Pane prefHeight="200.0" prefWidth="200.0" styleClass="paneSubSeccion" BorderPane.alignment="CENTER">
+            <children>
+                <Label layoutX="14.0" layoutY="21.0" styleClass="labelSeccion" text="Resumen de proveedores" />
+                <Label layoutX="14.0" layoutY="83.0" styleClass="labelSeccionDescripcion" text="Estado de proveedores" />
+                <ComboBox layoutX="502.0" layoutY="48.0" prefHeight="25.0" prefWidth="446.0" styleClass="comboBoxTipoComponente" />
+                <TableView layoutX="14.0" layoutY="137.0" prefHeight="605.0" prefWidth="1169.0" styleClass="tableViewComponentes">
+                    <columns>
+                        <TableColumn prefWidth="220.0" text="RUT Empresa" />
+                        <TableColumn minWidth="0.0" prefWidth="649.0" text="Razón Social" />
+                        <TableColumn minWidth="0.0" prefWidth="299.0" text="Telefono de Contacto" />
+                    </columns>
+                </TableView>
+                <Button layoutX="1005.0" layoutY="35.0" mnemonicParsing="false" prefHeight="51.0" prefWidth="152.0" styleClass="buttonAccionRegistrar" text="Registrar" />
+                <Button layoutX="14.0" layoutY="761.0" mnemonicParsing="false" prefHeight="51.0" prefWidth="152.0" styleClass="buttonAccionModificar" text="Modificar" />
+                <Button layoutX="166.0" layoutY="761.0" mnemonicParsing="false" prefHeight="51.0" prefWidth="152.0" styleClass="buttonAccionEliminar" text="Eliminar" />
+            </children></Pane>
+    </center>
+</BorderPane>

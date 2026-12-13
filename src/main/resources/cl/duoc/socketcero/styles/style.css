@@ -1,3 +1,4 @@
+/* NOTA: el diseño base fue creado por mi, ideado en figma, algunas cosas de estilo no sabia como hacerlas en especial por la diferencia entre el css en html y aca en javafx */
 .paneEncabezado {
     -fx-background-color: #0F1B3D;
     -fx-pref-width: 1200px;
@@ -25,6 +26,39 @@
     -fx-font-family: "Dubai";
 }
 
+.buttonAccionRegistrar {
+    -fx-border-color: transparent;
+    -fx-border-radius: 0px;
+    -fx-background-radius: 0px;
+    -fx-background-color: #1C0707;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 20px;
+    -fx-font-weight: semibold;
+    -fx-font-family: "Dubai";
+}
+
+.buttonAccionModificar {
+    -fx-border-color: transparent;
+    -fx-border-radius: 0px;
+    -fx-background-radius: 0px;
+    -fx-background-color: transparent;
+    -fx-text-fill: #1C0707;
+    -fx-font-size: 20px;
+    -fx-font-weight: semibold;
+    -fx-font-family: "Dubai";
+    -fx-underline: true;
+}
+
+.buttonAccionEliminar {
+    -fx-border-color: transparent;
+    -fx-border-radius: 0px;
+    -fx-background-radius: 0px;
+    -fx-background-color: #A30A0D;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 20px;
+    -fx-font-weight: semibold;
+    -fx-font-family: "Dubai";
+}
 
 .labelSeccion {
     -fx-text-fill: #0F1B3D;
@@ -63,8 +97,8 @@
     -fx-font-weight: bold;
 }
 
-/* aca no estaba seguro de como modificar el progress bar, asi que asi lo deje */
-.progressBarStockAlcanzado {
+/* desde aca abajo el codigo fue hecho con ayuda de herramientas externas!!! fue revisado y comprobado por mi y modificado en ciertos aspectos */
+.progressBarStockAlcanzado  {
     -fx-background-color: transparent;
     -fx-background-insets: 0;
     -fx-background-radius: 0;
@@ -108,4 +142,180 @@
 
 .labelIndicadoresPie > .text {
     -fx-font-smoothing-type: gray;
+}
+
+.comboBoxTipoComponente {
+    -fx-background-color: #D9D9D9;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-border-radius: 0;
+    -fx-padding: 0;
+    -fx-font-family: "Dubai";
+    -fx-font-size: 13px;
+}
+
+.comboBoxTipoComponente > .list-cell {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-text-fill: #595959;
+    -fx-font-family: "Dubai";
+    -fx-font-size: 13px;
+    -fx-padding: 4px 8px;
+}
+
+.comboBoxTipoComponente > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-padding: 0 8px;
+}
+
+.comboBoxTipoComponente > .arrow-button > .arrow {
+    -fx-background-color: #595959;
+    -fx-padding: 3px 4px;
+}
+
+.comboBoxTipoComponente .combo-box-popup > .list-view {
+    -fx-background-color: #D9D9D9;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-color: #BFBFBF;
+    -fx-border-width: 1px;
+    -fx-border-radius: 0;
+    -fx-effect: none;
+}
+
+.comboBoxTipoComponente .combo-box-popup .list-cell {
+    -fx-background-color: #D9D9D9;
+    -fx-text-fill: #595959;
+    -fx-font-family: "Dubai";
+    -fx-font-size: 13px;
+    -fx-padding: 5px 8px;
+}
+
+.comboBoxTipoComponente .combo-box-popup .list-cell:hover,
+.comboBoxTipoComponente .combo-box-popup .list-cell:selected {
+    -fx-background-color: #1F2937;
+    -fx-text-fill: #FFFFFF;
+}
+
+.tableViewComponentes {
+    -fx-background-color: #D9D9D9;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-color: #BFBFBF;
+    -fx-border-width: 1px;
+    -fx-border-radius: 0;
+    -fx-padding: 0;
+    -fx-font-family: "Dubai";
+    -fx-font-size: 13px;
+}
+
+.tableViewComponentes .column-header-background {
+    -fx-background-color: #1F2937;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-padding: 0;
+    -fx-pref-height: 45px;
+}
+
+.tableViewComponentes .column-header-background .filler {
+    -fx-background-color: #1F2937;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+}
+
+.tableViewComponentes .column-header {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-color: transparent #374151 transparent transparent;
+    -fx-border-width: 0 1px 0 0;
+    -fx-size: 32px;
+    -fx-padding: 0 8px;
+
+}
+
+.tableViewComponentes .column-header .label {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-family: "Dubai";
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.tableViewComponentes .table-row-cell {
+    -fx-background-color: #D9D9D9;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent transparent #BFBFBF transparent;
+    -fx-border-width: 0 0 1px 0;
+    -fx-cell-size: 28px;
+}
+
+.tableViewComponentes .table-row-cell:odd {
+    -fx-background-color: #E2E2E2;
+}
+
+.tableViewComponentes .table-row-cell:empty {
+    -fx-background-color: #D9D9D9;
+    -fx-border-color: transparent;
+}
+
+.tableViewComponentes .table-cell {
+    -fx-text-fill: #595959;
+    -fx-font-family: "Dubai";
+    -fx-font-size: 13px;
+    -fx-border-color: transparent;
+    -fx-padding: 0 8px;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.tableViewComponentes .table-row-cell:hover {
+    -fx-background-color: #CCCCCC;
+}
+
+.tableViewComponentes .table-row-cell:selected {
+    -fx-background-color: #1F2937;
+}
+
+.tableViewComponentes .table-row-cell:selected .table-cell {
+    -fx-text-fill: #FFFFFF;
+}
+
+.tableViewComponentes .placeholder .label {
+    -fx-text-fill: #595959;
+    -fx-font-family: "Dubai";
+    -fx-font-size: 13px;
+}
+
+.tableViewComponentes .corner {
+    -fx-background-color: #1F2937;
+}
+
+.tableViewComponentes .scroll-bar:vertical,
+.tableViewComponentes .scroll-bar:horizontal {
+    -fx-background-color: #D9D9D9;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.tableViewComponentes .scroll-bar .thumb {
+    -fx-background-color: #8C8C8C;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+}
+
+.tableViewComponentes .scroll-bar .increment-button,
+.tableViewComponentes .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.tableViewComponentes .scroll-bar .increment-arrow,
+.tableViewComponentes .scroll-bar .decrement-arrow {
+    -fx-shape: " ";
+    -fx-padding: 0;
 }
