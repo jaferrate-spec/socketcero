@@ -1,15 +1,18 @@
 package cl.duoc.socketcero.controller;
 
+import cl.duoc.socketcero.model.Componente;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.Label;
 
 import java.io.IOException;
+import java.util.List;
 
-public abstract class navegacionController {
+public abstract class NavegacionController {
 
     @FXML
     protected void irAInicio(ActionEvent e) {
@@ -32,6 +35,19 @@ public abstract class navegacionController {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/cl/duoc/socketcero/view/" + vista));
         origen.getScene().setRoot(loader.load());
         return loader;
+    }
+
+    protected void actualizarIndicadores(List<Componente> componentes, Label labelStock, Label labelValorTotal) {
+        int stockTotal = 0;
+        double valorTotal = 0;
+        for (Componente componente : componentes) {
+            stockTotal += componente.getStock();
+            if (componente.getStock() > 0) {
+                valorTotal += componente.calcularPrecioFinal(componente.getStock());
+            }
+        }
+        labelStock.setText("Stock - " + stockTotal);
+        labelValorTotal.setText(String.format("Valor Total - $%,.0f", valorTotal));
     }
 
     private void navegar(ActionEvent e, String vista) {

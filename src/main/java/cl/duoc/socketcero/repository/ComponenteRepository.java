@@ -8,16 +8,18 @@ import java.sql.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
+/*
+ * El Repository concentra las operaciones de persistencia y sus consultas SQL,
+ * tal como se trabajó en la estructura solicitada para este proyecto.
+ */
 public class ComponenteRepository {
-    public ComponenteRepository () {}
+    public ComponenteRepository() {}
 
-    // CRUD de proovedores
-    // nota: se utiliza el throw para que el controller pueda mostrar un mensaje claro en la iu y no un mensaje de error
-    // nota 2: el connection está dentro del try, esto ya que en este repositorio se llama a a sus metodos, esto sobrescribe la conexiones y la cierra antes, se pone dentro del try para manejar la memoria (recomendado por intellij)
-    // la conexion se cierra al terminar el try, asi q no se tiene que hacer el .close
+    // CRUD de proveedores
     public ArrayList<Proveedor> obtenerProveedores() throws SQLException {
         ArrayList<Proveedor> proveedores = new ArrayList<>();
-        try (Connection cone = new Conexion().getCone()) {
+        try (Conexion conexion = new Conexion()) {
+            Connection cone = conexion.getCone();
 
             String sql = """
                         SELECT *
@@ -46,7 +48,8 @@ public class ComponenteRepository {
     public Proveedor obtenerProveedor(String rut) throws SQLException {
         Proveedor p = null;
 
-        try (Connection cone = new Conexion().getCone()) {
+        try (Conexion conexion = new Conexion()) {
+            Connection cone = conexion.getCone();
             String sql = """
                         SELECT *
                         FROM proveedor
@@ -74,7 +77,8 @@ public class ComponenteRepository {
     public boolean eliminarProveedor(String rut) throws SQLException {
         boolean resp = false;
 
-        try (Connection cone = new Conexion().getCone()) {
+        try (Conexion conexion = new Conexion()) {
+            Connection cone = conexion.getCone();
             String sql = """
                         DELETE FROM proveedor WHERE rut_proveedor = ?
                     """;
@@ -97,7 +101,8 @@ public class ComponenteRepository {
     public boolean registrarProveedor(Proveedor p) throws SQLException {
         boolean resp = false;
 
-        try (Connection cone = new Conexion().getCone()) {
+        try (Conexion conexion = new Conexion()) {
+            Connection cone = conexion.getCone();
             String sql = """
                     INSERT INTO proveedor VALUES (?, ?, ?)
                     """;
@@ -119,7 +124,8 @@ public class ComponenteRepository {
 
     public boolean modificarProveedor(Proveedor p) throws SQLException {
         boolean resp = false;
-        try (Connection cone = new Conexion().getCone()) {
+        try (Conexion conexion = new Conexion()) {
+            Connection cone = conexion.getCone();
 
             String sql = """
                     UPDATE proveedor SET razon_social = ?, telefono_contacto = ? WHERE rut_proveedor = ?
@@ -144,7 +150,8 @@ public class ComponenteRepository {
     // nota: se investigó con una busqueda en google el manejo de tablas con herencia, agregue comentarios para su explicación
     public boolean eliminarComponente(String codigo) throws SQLException {
         boolean resp = false;
-        try (Connection cone = new Conexion().getCone()) {
+        try (Conexion conexion = new Conexion()) {
+            Connection cone = conexion.getCone();
 
 
             String sql = """
@@ -165,11 +172,20 @@ public class ComponenteRepository {
     }
 
     public boolean agregarComponente(Componente c) throws SQLException {
-        if (!cumpleRestriccionActivo(c)) {
+        // El estado final no consume capacidad R3; los demás estados sí cuentan como activos.
+        if (!c.getEstado().equalsIgnoreCase("VENDIDO") && !cumpleRestriccionActivo(c)) {
             throw new SQLException("No se pueden agregar más instancias activas del tipo de componente.");
         }
         boolean resp = false;
-        try (Connection cone = new Conexion().getCone()) {
+        Connection cone = null;
+        try (Conexion conexion = new Conexion()) {
+            cone = conexion.getCone();
+            /*
+             * El componente común y sus datos de subtipo viven en tablas distintas,
+             * pero para la aplicación forman un solo registro. La transacción evita
+             * que quede la fila común guardada si falla la inserción del subtipo.
+             */
+            cone.setAutoCommit(false);
 
             // aca se inserta la tabla padre (componente)
             String sql = """
@@ -188,7 +204,7 @@ public class ComponenteRepository {
             // vemos si se crearon las filas, lo mismo que en el agregar del proveedor
             int filasCreadas = ps.executeUpdate();
             if (filasCreadas != 1) {
-                // si no se pudo agregar la clase padre, no se agregan las demas y devuelve falso altiro (termina la ejecución del metodo)
+                cone.rollback();
                 return resp;
             }
 
@@ -249,8 +265,14 @@ public class ComponenteRepository {
                     resp = true;
                 }
             }
+            if (resp) {
+                cone.commit();
+            } else {
+                cone.rollback();
+            }
         } catch (SQLException ex) {
-            throw new SQLException("No se ha podido registrar el componente, intente nuevamente más tarde (Error de Base de Datos)");
+            revertirTransaccion(cone, ex);
+            throw new SQLException("No se ha podido registrar el componente, intente nuevamente más tarde (Error de Base de Datos)", ex);
         }
 
         return resp;
@@ -258,7 +280,21 @@ public class ComponenteRepository {
 
     public boolean modificarComponente(Componente c) throws SQLException {
         boolean resp = false;
-        try (Connection cone = new Conexion().getCone()) {
+        // se agrega validacion de stock al modificar componente
+        if (!c.getEstado().equalsIgnoreCase("VENDIDO")) {
+            if (!cumpleRestriccionActivo(c)) {
+                throw new SQLException("No se pueden agregar más instancias activas del tipo de componente.");
+            }
+        }
+        Connection cone = null;
+        try (Conexion conexion = new Conexion()) {
+            cone = conexion.getCone();
+            /*
+             * Primero se actualiza la tabla común y luego la tabla del subtipo.
+             * Ambas modificaciones deben confirmarse juntas para que nunca quede
+             * el modelo con datos comunes nuevos y características antiguas.
+             */
+            cone.setAutoCommit(false);
             String sql = """
                     UPDATE componente 
                     SET nombre = ?, marca = ?, precio = ?, stock = ?, fecha_lanzamiento = ?, estado = ?, rut_proveedor = ? 
@@ -276,6 +312,7 @@ public class ComponenteRepository {
 
             int filasModificadas = ps.executeUpdate();
             if (filasModificadas != 1) {
+                cone.rollback();
                 return resp;
             }
 
@@ -348,8 +385,14 @@ public class ComponenteRepository {
                     resp = true;
                 }
             }
+            if (resp) {
+                cone.commit();
+            } else {
+                cone.rollback();
+            }
         } catch (SQLException ex) {
-            throw new SQLException("No se ha podido modificar el componente, intente nuevamente más tarde (Error de Base de Datos)");
+            revertirTransaccion(cone, ex);
+            throw new SQLException("No se ha podido modificar el componente, intente nuevamente más tarde (Error de Base de Datos)", ex);
         }
 
         return resp;
@@ -364,7 +407,8 @@ public class ComponenteRepository {
         }
         ArrayList<Componente> componentes = new ArrayList<>();
 
-        try (Connection cone = new Conexion().getCone()) {
+        try (Conexion conexion = new Conexion()) {
+            Connection cone = conexion.getCone();
             String sql = """
                         SELECT * FROM componente
                     """;
@@ -505,7 +549,8 @@ public class ComponenteRepository {
 
     public Componente obtenerComponente (String codigo) throws SQLException {
         Componente c = null;
-        try (Connection cone = new Conexion().getCone()) {
+        try (Conexion conexion = new Conexion()) {
+            Connection cone = conexion.getCone();
 
             String sql = """
                         SELECT * FROM componente WHERE codigo_componente = ?
@@ -640,6 +685,18 @@ public class ComponenteRepository {
         return c;
     }
 
+    private void revertirTransaccion(Connection cone, SQLException error) {
+        // El rollback se intenta también cuando commit o una escritura fallan, evitando dejar solo parte de la operación.
+        if (cone != null) {
+            try {
+                cone.rollback();
+            } catch (SQLException errorReversion) {
+                // Se conserva el error original y se adjunta el fallo del rollback sin ocultar la causa inicial.
+                error.addSuppressed(errorReversion);
+            }
+        }
+    }
+
 
     // validaciones (variante R3)
     // limites por tipo de componente (en ficha): 10 cpu, 10 placas, 10 gpu y 15 ram
@@ -647,7 +704,8 @@ public class ComponenteRepository {
     private int contarComponentesActivos(Componente c) throws SQLException {
         int cantidad = 0;
 
-        try (Connection cone = new Conexion().getCone()) {
+        try (Conexion conexion = new Conexion()) {
+            Connection cone = conexion.getCone();
             String tipo = "";
 
             // aca sacamos el tipo para ver que tabla consultamos
@@ -663,14 +721,21 @@ public class ComponenteRepository {
 
             // la consulta es basicamente, contar los resultados comparando el atributo estado del padre con los descendientes
             // %s tabla es para pasar la tabla con el string format, insertarla en el string y el tabla al lado es para hacerla variable en la misma consulta
+            /*
+             * R3 limita registros activos por subtipo, no unidades de stock.
+             * Al modificar se excluye el mismo código; de lo contrario, al llegar
+             * al máximo el componente editado se contaría como si fuera uno nuevo.
+             * En una creación, ese código todavía no existe y el conteo no cambia.
+             */
             String sql = String.format("""
                 SELECT COUNT(*)
                 FROM %s tabla
                 INNER JOIN componente c ON tabla.codigo_componente = c.codigo_componente
-                WHERE c.estado <> 'VENDIDO'
+                WHERE c.estado <> 'VENDIDO' AND c.codigo_componente <> ?
             """, tipo);
 
             PreparedStatement ps = cone.prepareStatement(sql);
+            ps.setString(1, c.getCodigo());
             ResultSet rs = ps.executeQuery();
 
             if (rs.next()) {

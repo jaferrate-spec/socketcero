@@ -9,17 +9,20 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.control.*;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
-public class componentesController extends navegacionController {
+public class ComponentesController extends NavegacionController {
 
     private final ComponenteRepository repo = new ComponenteRepository();
 
     private static final String[] ETIQUETAS = {"Todos", "Procesador", "Placa Madre", "Tarjeta Gráfica", "Memoria RAM"};
-    private static final String[] CLAVES = {"todos", "procesador", "placa_madre", "tarjeta_grafica", "memoria_ram"};
 
     @FXML
     private ComboBox<String> comboBoxTipos;
+    @FXML
+    private TextField textFieldBusqueda;
     @FXML
     private TableView<Componente> tableViewComponentes;
     @FXML
@@ -66,8 +69,13 @@ public class componentesController extends navegacionController {
     private Button buttonRegistrarNuevo;
     @FXML
     private Button buttonModificar;
+    @FXML
+    private Label labelNumeroComponentes;
+    @FXML
+    private Label labelValorTotal;
 
     private List<List<TableColumn<Componente, String>>> columnasPorTipo;
+    private List<Componente> componentes = new ArrayList<>();
 
     @FXML
     public void initialize() {
@@ -83,7 +91,10 @@ public class componentesController extends navegacionController {
         comboBoxTipos.getItems().addAll(ETIQUETAS);
         comboBoxTipos.setValue("Todos");
         comboBoxTipos.setOnAction(e -> aplicarFiltro());
+        textFieldBusqueda.textProperty().addListener((obs, anterior, nuevo) -> aplicarFiltro());
 
+        // La tabla trabaja con una copia cargada al entrar; los cambios de texto solo recorren esa lista en memoria.
+        cargarComponentes();
         aplicarFiltro();
     }
 
@@ -208,17 +219,55 @@ public class componentesController extends navegacionController {
     private void aplicarFiltro() {
         int i = comboBoxTipos.getSelectionModel().getSelectedIndex();
         if (i < 0) i = 0;
+        String busqueda = textFieldBusqueda.getText().trim().toLowerCase(Locale.ROOT);
 
         for (List<TableColumn<Componente, String>> grupo : columnasPorTipo) {
             for (TableColumn<Componente, String> col : grupo) col.setVisible(false);
         }
         for (TableColumn<Componente, String> col : columnasPorTipo.get(i)) col.setVisible(true);
 
+        /*
+         * Tipo y texto se combinan con AND: una fila aparece solo si cumple ambos.
+         * La búsqueda acepta el código y los dos datos identificadores del proveedor,
+         * y se aplica sobre la lista cargada para no consultar MySQL por cada tecla.
+         */
+        List<Componente> componentesFiltrados = new ArrayList<>();
+        for (Componente componente : componentes) {
+            boolean coincideTipo = i == 0 || nombreDelTipo(componente).equals(ETIQUETAS[i]);
+            boolean coincideBusqueda = componente.getCodigo().toLowerCase(Locale.ROOT).contains(busqueda)
+                    || componente.getProveedor().getRut().toLowerCase(Locale.ROOT).contains(busqueda)
+                    || componente.getProveedor().getRazonSocial().toLowerCase(Locale.ROOT).contains(busqueda);
+            if (coincideTipo && coincideBusqueda) {
+                componentesFiltrados.add(componente);
+            }
+        }
+        tableViewComponentes.setItems(FXCollections.observableArrayList(componentesFiltrados));
+        actualizarResumen(componentes);
+    }
+
+    private void cargarComponentes() {
         try {
-            tableViewComponentes.setItems(FXCollections.observableArrayList(repo.obtenerComponentes(CLAVES[i])));
+            componentes = repo.obtenerComponentes("todos");
         } catch (Exception e) {
+            componentes.clear();
             alerta(Alert.AlertType.ERROR, "No se pudieron cargar los componentes: " + e.getMessage());
         }
+    }
+
+    private void actualizarResumen(List<Componente> componentes) {
+        double valorTotal = 0;
+        for (Componente componente : componentes) {
+            if (componente.getStock() > 0) {
+                valorTotal += componente.calcularPrecioFinal(componente.getStock());
+            }
+        }
+        /*
+         * I4 pide el total del inventario, no solo el resultado que quedó visible
+         * tras buscar o filtrar. Se multiplica el precio calculado por el stock
+         * para representar el valor total de las unidades registradas.
+         */
+        labelNumeroComponentes.setText("Componentes - " + componentes.size());
+        labelValorTotal.setText(String.format("Valor Total - $%,.0f", valorTotal));
     }
 
     @FXML
@@ -239,7 +288,7 @@ public class componentesController extends navegacionController {
         }
         try {
             FXMLLoader loader = cambiarPantalla(buttonModificar, "componente-formView.fxml");
-            componenteController form = loader.getController();
+            ComponenteController form = loader.getController();
             form.cargarParaEditar(c);
         } catch (IOException e) {
             alerta(Alert.AlertType.ERROR, "No se pudo abrir el formulario: " + e.getMessage());
@@ -257,6 +306,7 @@ public class componentesController extends navegacionController {
         if (confirmar("¿Eliminar el componente " + c.getCodigo() + " - " + c.getNombre() + "?")) {
             try {
                 if (repo.eliminarComponente(c.getCodigo())) {
+                    cargarComponentes();
                     aplicarFiltro();
                 } else {
                     alerta(Alert.AlertType.WARNING, "No se pudo eliminar el componente.");

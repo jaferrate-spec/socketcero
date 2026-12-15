@@ -53,8 +53,8 @@ public class Proveedor {
     }
 
     public void setTelefono(int telefono) {
-        if (telefono <= 0) {
-            throw new IllegalArgumentException("El teléfono debe ser mayor a 0.");
+        if (telefono < 100000000 || telefono > 999999999) {
+            throw new IllegalArgumentException("El teléfono debe ser un número de 9 dígitos.");
         }
         this.telefono = telefono;
     }

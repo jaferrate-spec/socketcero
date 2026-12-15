@@ -4,7 +4,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="960.0" prefWidth="1200.0" stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.socketcero.controller.componentesController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="960.0" prefWidth="1200.0" stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.socketcero.controller.ComponentesController">
     <top>
         <Pane prefHeight="200.0" prefWidth="200.0" styleClass="paneEncabezado" BorderPane.alignment="CENTER">
             <children>
@@ -13,9 +13,9 @@
                         <Font name="Cambria Math" size="12.0" />
                     </font>
                 </Label>
-                <Button fx:id="buttonInicio" onAction="#irAInicio" layoutX="451.0" layoutY="35.0" mnemonicParsing="false" styleClass="buttonEncabezado" text="Inicio" />
-                <Button fx:id="buttonComponentes" onAction="#irAComponentes" layoutX="695.0" layoutY="35.0" mnemonicParsing="false" styleClass="buttonEncabezado" text="Componentes" />
-                <Button fx:id="buttonProveedores" onAction="#irAProveedores" layoutX="938.0" layoutY="35.0" mnemonicParsing="false" styleClass="buttonEncabezado" text="Proveedores" />
+                <Button fx:id="buttonInicio" layoutX="451.0" layoutY="35.0" mnemonicParsing="false" onAction="#irAInicio" styleClass="buttonEncabezado" text="Inicio" />
+                <Button fx:id="buttonComponentes" layoutX="695.0" layoutY="35.0" mnemonicParsing="false" onAction="#irAComponentes" styleClass="buttonEncabezado" text="Componentes" />
+                <Button fx:id="buttonProveedores" layoutX="938.0" layoutY="35.0" mnemonicParsing="false" onAction="#irAProveedores" styleClass="buttonEncabezado" text="Proveedores" />
             </children>
         </Pane>
     </top>
@@ -23,8 +23,9 @@
       <Pane prefHeight="200.0" prefWidth="200.0" styleClass="paneSubSeccion" BorderPane.alignment="CENTER">
          <children>
              <Label layoutX="14.0" layoutY="21.0" styleClass="labelSeccion" text="Resumen de inventario" />
-             <Label layoutX="14.0" layoutY="83.0" styleClass="labelSeccionDescripcion" text="Estado de componentes" />
-            <ComboBox fx:id="comboBoxTipos" layoutX="502.0" layoutY="48.0" prefHeight="25.0" prefWidth="446.0" styleClass="comboBoxTipoComponente" />
+             <Label layoutX="663.0" layoutY="105.0" styleClass="labelSeccionDescripcion" text="Buscar:" />
+             <TextField fx:id="textFieldBusqueda" layoutX="737.0" layoutY="106.0" prefHeight="25.0" prefWidth="446.0" promptText="Buscar por código o proveedor" styleClass="comboBoxTipoComponente" />
+            <ComboBox fx:id="comboBoxTipos" layoutX="15.0" layoutY="104.0" prefHeight="15.0" prefWidth="297.0" styleClass="comboBoxTipoComponente" />
             <TableView fx:id="tableViewComponentes" layoutX="14.0" layoutY="137.0" prefHeight="605.0" prefWidth="1169.0" styleClass="tableViewComponentes">
               <columns>
                 <TableColumn fx:id="tableColumnCodigo" prefWidth="74.0" text="Codigo" />
@@ -49,9 +50,12 @@
                   <TableColumn fx:id="tableColumnTipoMemoriaRam" minWidth="0.0" prefWidth="167.0" text="Tipo Memoria RAM" visible="false" />
               </columns>
             </TableView>
-            <Button fx:id="buttonRegistrarNuevo" onAction="#registrarNuevo" layoutX="1005.0" layoutY="35.0" mnemonicParsing="false" prefHeight="51.0" prefWidth="152.0" styleClass="buttonAccionRegistrar" text="Registrar" />
-            <Button fx:id="buttonModificar" onAction="#modificar" layoutX="14.0" layoutY="761.0" mnemonicParsing="false" prefHeight="51.0" prefWidth="152.0" styleClass="buttonAccionModificar" text="Modificar" />
-            <Button fx:id="buttonEliminar" onAction="#eliminar" layoutX="166.0" layoutY="761.0" mnemonicParsing="false" prefHeight="51.0" prefWidth="152.0" styleClass="buttonAccionEliminar" text="Eliminar" />
+            <Button fx:id="buttonRegistrarNuevo" layoutX="30.0" layoutY="755.0" mnemonicParsing="false" onAction="#registrarNuevo" prefHeight="51.0" prefWidth="152.0" styleClass="buttonAccionRegistrar" text="Registrar" />
+            <Button fx:id="buttonModificar" layoutX="198.0" layoutY="755.0" mnemonicParsing="false" onAction="#modificar" prefHeight="51.0" prefWidth="277.0" styleClass="buttonAccionModificar" text="Visualizar / Modificar" />
+            <Button fx:id="buttonEliminar" layoutX="493.0" layoutY="755.0" mnemonicParsing="false" onAction="#eliminar" prefHeight="51.0" prefWidth="152.0" styleClass="buttonAccionEliminar" text="Eliminar" />
+            <Label fx:id="labelNumeroComponentes" layoutX="878.0" layoutY="780.0" styleClass="labelIndicadoresPie" text="Componentes - 0" />
+            <Label fx:id="labelValorTotal" layoutX="1058.0" layoutY="780.0" styleClass="labelIndicadoresPie" text="Valor Total - $0" />
+            <Label layoutX="14.0" layoutY="74.0" styleClass="labelSeccionDescripcion" text="Tipo Componente:" />
          </children></Pane>
    </center>
 </BorderPane>

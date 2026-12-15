@@ -13,9 +13,9 @@
                   <Font name="Cambria Math" size="12.0" />
                </font>
             </Label>
-            <Button fx:id="buttonInicio" onAction="#irAInicio" layoutX="451.0" layoutY="35.0" mnemonicParsing="false" styleClass="buttonEncabezado" text="Inicio" />
-            <Button fx:id="buttonComponentes" onAction="#irAComponentes" layoutX="695.0" layoutY="35.0" mnemonicParsing="false" styleClass="buttonEncabezado" text="Componentes" />
-            <Button fx:id="buttonProveedores" onAction="#irAProveedores" layoutX="938.0" layoutY="35.0" mnemonicParsing="false" styleClass="buttonEncabezado" text="Proveedores" />
+            <Button fx:id="buttonInicio" layoutX="451.0" layoutY="35.0" mnemonicParsing="false" onAction="#irAInicio" styleClass="buttonEncabezado" text="Inicio" />
+            <Button fx:id="buttonComponentes" layoutX="695.0" layoutY="35.0" mnemonicParsing="false" onAction="#irAComponentes" styleClass="buttonEncabezado" text="Componentes" />
+            <Button fx:id="buttonProveedores" layoutX="938.0" layoutY="35.0" mnemonicParsing="false" onAction="#irAProveedores" styleClass="buttonEncabezado" text="Proveedores" />
          </children>
       </Pane>
    </top>
@@ -35,7 +35,7 @@
                   <Label layoutX="14.0" layoutY="7.0" styleClass="labelSubSeccion" text="Componentes" />
                   <Label fx:id="labelNumeroComponentes" layoutX="148.0" layoutY="76.0" styleClass="labelIndicadorSubSeccion" text="0" />
                   <Label layoutX="365.0" layoutY="7.0" styleClass="labelSubSeccion" text="Valor Total" />
-                  <Label fx:id="labelNumeroValorTotal" layoutX="583.0" layoutY="76.0" styleClass="labelIndicadorSubSeccion" text="0" />
+                  <Label fx:id="labelNumeroValorTotal" layoutX="357.0" layoutY="76.0" prefHeight="152.0" prefWidth="413.0" styleClass="labelIndicadorSubSeccion" text="0" wrapText="true" />
                </children>
             </Pane>
             <Pane layoutX="24.0" layoutY="436.0" prefHeight="303.0" prefWidth="1150.0" styleClass="paneSubSeccion">

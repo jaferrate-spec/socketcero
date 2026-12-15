@@ -4,7 +4,9 @@ import cl.duoc.socketcero.model.*;
 import cl.duoc.socketcero.repository.ComponenteRepository;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.layout.Pane;
 import javafx.util.StringConverter;
@@ -13,7 +15,7 @@ import java.io.IOException;
 import java.sql.SQLException;
 import java.time.LocalDate;
 
-public class componenteController extends navegacionController {
+public class ComponenteController extends NavegacionController {
 
     private final ComponenteRepository repo = new ComponenteRepository();
 
@@ -87,10 +89,16 @@ public class componenteController extends navegacionController {
         comboBoxTipo.getItems().addAll("Procesador", "Placa Madre", "Tarjeta Gráfica", "Memoria RAM");
         comboBoxEstado.getItems().addAll("INGRESADO", "REVISION", "DISPONIBLE", "VENDIDO");
         comboBoxEstado.setValue("INGRESADO");
-        comboBoxTipoMemoriaPlacaMadre.getItems().addAll("DDR4", "DDR5");
+        /*
+         * La regla del modelo exige registrar en el primer estado. Se bloquea
+         * el selector en altas y se habilita solo al cargar un elemento existente
+         * para modificarlo.
+         */
+        comboBoxEstado.setDisable(true);
+        comboBoxTipoMemoriaPlacaMadre.getItems().addAll("DDR1", "DDR2", "DDR3", "DDR4", "DDR5");
         comboBoxTamanioPlacaMadre.getItems().addAll("ATX", "MICRO-ATX", "MINI-ITX", "E-ATX");
         comboBoxInterfaz.getItems().addAll("PCIe 3.0 x16", "PCIe 4.0 x16", "PCIe 5.0 x16");
-        comboBoxTipoMemoriaRam.getItems().addAll("DDR4", "DDR5");
+        comboBoxTipoMemoriaRam.getItems().addAll("DDR1", "DDR2", "DDR3", "DDR4", "DDR5");
 
         comboBoxProveedor.setConverter(new StringConverter<Proveedor>() {
             @Override
@@ -160,6 +168,17 @@ public class componenteController extends navegacionController {
 
         textFieldCodigo.setDisable(true);
         comboBoxTipo.setDisable(true);
+        comboBoxEstado.setDisable(false);
+    }
+
+    public void seleccionarProveedor(Proveedor proveedor) {
+        /*
+         * La vista de componente se conserva como raíz anterior de la escena.
+         * Al volver se añade el proveedor recién guardado y se selecciona aquí,
+         * sin reconstruir el formulario ni perder los datos que ya se ingresaron.
+         */
+        comboBoxProveedor.getItems().add(proveedor);
+        comboBoxProveedor.setValue(proveedor);
     }
 
     @Override
@@ -199,7 +218,12 @@ public class componenteController extends navegacionController {
     @FXML
     private void abrirFormularioProveedor(ActionEvent event) {
         try {
-            cambiarPantalla((Node) event.getSource(), "proveedor-formView.fxml");
+            Node origen = (Node) event.getSource();
+            // Se guarda la raíz actual antes de navegar; el formulario proveedor la devolverá al terminar o cancelar.
+            Parent vistaComponente = origen.getScene().getRoot();
+            FXMLLoader loader = cambiarPantalla(origen, "proveedor-formView.fxml");
+            ProveedorController formulario = loader.getController();
+            formulario.configurarRetornoComponente(vistaComponente, this);
         } catch (IOException e) {
             lblErrorComponente.setText("No se pudo abrir el formulario " + e.getMessage());
         }
@@ -222,7 +246,7 @@ public class componenteController extends navegacionController {
             double precio = Double.parseDouble(textFieldPrecioBase.getText().trim());
             int stock = Integer.parseInt(textFieldStock.getText().trim());
             LocalDate fecha = datePickerFechaLanzamiento.getValue();
-            String estado = comboBoxEstado.getValue();
+            String estado = modoEdicion ? comboBoxEstado.getValue() : "INGRESADO";
             Proveedor proveedor = comboBoxProveedor.getValue();
 
             Componente nuevo;

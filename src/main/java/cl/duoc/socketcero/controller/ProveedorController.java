@@ -5,13 +5,15 @@ import cl.duoc.socketcero.model.Proveedor;
 import cl.duoc.socketcero.repository.ComponenteRepository;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
 import java.sql.SQLException;
 
-public class proveedorController extends navegacionController {
+public class ProveedorController extends NavegacionController {
 
     private final ComponenteRepository repo = new ComponenteRepository();
     private boolean modoEdicion = false;
@@ -41,6 +43,9 @@ public class proveedorController extends navegacionController {
     @FXML
     private Label labelValorTotalProveedor;
 
+    private Parent vistaComponente;
+    private ComponenteController componenteController;
+
     @FXML
     public void initialize() {
         buttonError.setText("");
@@ -55,13 +60,26 @@ public class proveedorController extends navegacionController {
         try {
             String rut = textFieldRutEmpresa.getText().trim();
             String razonSocial = textFieldRazonSocial.getText().trim();
-            int telefono = Integer.parseInt(textFieldTelefonoContacto.getText().trim());
+            String telefonoTexto = textFieldTelefonoContacto.getText().trim();
+            /*
+             * Se valida como texto antes de convertirlo: parsear directamente a int
+             * acepta longitudes distintas y no permite distinguir una entrada
+             * incompleta de un teléfono válido.
+             */
+            if (!telefonoTexto.matches("[0-9]{9}")) {
+                throw new IllegalArgumentException("El teléfono debe ser un número de 9 dígitos.");
+            }
+            int telefono = Integer.parseInt(telefonoTexto);
 
             Proveedor proveedor = new Proveedor(rut, razonSocial, telefono);
 
             boolean ok = modoEdicion ? repo.modificarProveedor(proveedor) : repo.registrarProveedor(proveedor);
             if (ok) {
-                irAProveedores(event);
+                if (!modoEdicion && componenteController != null) {
+                    volverAlFormularioComponente(event, proveedor);
+                } else {
+                    irAProveedores(event);
+                }
             } else {
                 buttonError.setText("No se pudo guardar el proveedor.");
             }
@@ -78,7 +96,24 @@ public class proveedorController extends navegacionController {
     }
     @FXML
     private void cancelar(ActionEvent event) {
-        irAProveedores(event);
+        if (componenteController != null) {
+            volverAlFormularioComponente(event, null);
+        } else {
+            irAProveedores(event);
+        }
+    }
+
+    public void configurarRetornoComponente(Parent vistaComponente, ComponenteController componenteController) {
+        // Estos datos solo se configuran al abrir el alta desde componentes; desde proveedores se mantiene la navegación normal.
+        this.vistaComponente = vistaComponente;
+        this.componenteController = componenteController;
+    }
+
+    private void volverAlFormularioComponente(ActionEvent event, Proveedor proveedor) {
+        if (proveedor != null) {
+            componenteController.seleccionarProveedor(proveedor);
+        }
+        ((Node) event.getSource()).getScene().setRoot(vistaComponente);
     }
 
     public void cargarParaEditar(Proveedor p) {

@@ -7,7 +7,7 @@ import javafx.scene.control.*;
 
 import java.util.List;
 
-public class InicioController extends navegacionController {
+public class InicioController extends NavegacionController {
 
     private final ComponenteRepository repo = new ComponenteRepository();
 

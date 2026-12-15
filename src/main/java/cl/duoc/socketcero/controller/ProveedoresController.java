@@ -1,5 +1,6 @@
 package cl.duoc.socketcero.controller;
 
+import cl.duoc.socketcero.model.Componente;
 import cl.duoc.socketcero.model.Proveedor;
 import cl.duoc.socketcero.repository.ComponenteRepository;
 import javafx.beans.property.SimpleStringProperty;
@@ -8,12 +9,14 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 
 import java.io.IOException;
+import java.util.List;
 
-public class proveedoresController extends navegacionController {
+public class ProveedoresController extends NavegacionController {
 
     private final ComponenteRepository repo = new ComponenteRepository();
 
@@ -29,6 +32,10 @@ public class proveedoresController extends navegacionController {
     private Button buttonRegistrarProveedores;
     @FXML
     private Button buttonModificarProveedor;
+    @FXML
+    private Label labelStock;
+    @FXML
+    private Label labelValorTotal;
 
     @FXML
     public void initialize() {
@@ -44,6 +51,12 @@ public class proveedoresController extends navegacionController {
             tableViewProveedor.setItems(FXCollections.observableArrayList(repo.obtenerProveedores()));
         } catch (Exception e) {
             alerta(Alert.AlertType.ERROR, "No se pudieron cargar los proveedores: " + e.getMessage());
+        }
+        try {
+            List<Componente> componentes = repo.obtenerComponentes("todos");
+            actualizarIndicadores(componentes, labelStock, labelValorTotal);
+        } catch (Exception e) {
+            alerta(Alert.AlertType.ERROR, "No se pudieron cargar los indicadores: " + e.getMessage());
         }
     }
 
@@ -65,7 +78,7 @@ public class proveedoresController extends navegacionController {
         }
         try {
             FXMLLoader loader = cambiarPantalla(buttonModificarProveedor, "proveedor-formView.fxml");
-            proveedorController form = loader.getController();
+            ProveedorController form = loader.getController();
             form.cargarParaEditar(p);
         } catch (IOException e) {
             alerta(Alert.AlertType.ERROR, "No se pudo abrir el formulario: " + e.getMessage());
