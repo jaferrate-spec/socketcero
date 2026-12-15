@@ -4,7 +4,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane maxHeight="960.0" maxWidth="1200.0" minHeight="960.0" minWidth="1200.0" prefHeight="960.0" prefWidth="1200.0" stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.socketcero.controller.ProveedorFormController">
+<BorderPane maxHeight="960.0" maxWidth="1200.0" minHeight="960.0" minWidth="1200.0" prefHeight="960.0" prefWidth="1200.0" stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.socketcero.controller.proveedorController">
     <top>
         <Pane prefHeight="134.0" prefWidth="1200.0" styleClass="paneEncabezado" BorderPane.alignment="CENTER">
             <children>
@@ -13,9 +13,9 @@
                         <Font name="Cambria Math" size="12.0" />
                     </font>
                 </Label>
-                <Button fx:id="btnNavInicio" layoutX="451.0" layoutY="35.0" mnemonicParsing="false" onAction="#irAInicio" styleClass="buttonEncabezado" text="Inicio" />
-                <Button fx:id="btnNavComponentes" layoutX="695.0" layoutY="35.0" mnemonicParsing="false" onAction="#irAComponentes" styleClass="buttonEncabezado" text="Componentes" />
-                <Button fx:id="btnNavProveedores" layoutX="938.0" layoutY="35.0" mnemonicParsing="false" onAction="#irAProveedores" styleClass="buttonEncabezado" text="Proveedores" />
+                <Button fx:id="buttonInicioProveedor" layoutX="451.0" layoutY="35.0" mnemonicParsing="false" onAction="#irAInicio" styleClass="buttonEncabezado" text="Inicio" />
+                <Button fx:id="buttonComponentesProveedor" layoutX="695.0" layoutY="35.0" mnemonicParsing="false" onAction="#irAComponentes" styleClass="buttonEncabezado" text="Componentes" />
+                <Button fx:id="buttonProveedoresProveedor" layoutX="938.0" layoutY="35.0" mnemonicParsing="false" onAction="#irAProveedores" styleClass="buttonEncabezado" text="Proveedores" />
             </children>
         </Pane>
     </top>
@@ -31,23 +31,23 @@
                         <Label layoutX="24.0" layoutY="18.0" styleClass="labelSubSeccion" text="Datos del proveedor" />
 
                         <Label layoutX="24.0" layoutY="84.0" text="RUT Empresa:" />
-                        <TextField fx:id="txtRutProveedor" layoutX="250.0" layoutY="80.0" prefHeight="34.0" prefWidth="480.0" promptText="100690670-2" />
+                        <TextField fx:id="textFieldRutEmpresa" layoutX="250.0" layoutY="80.0" prefHeight="34.0" prefWidth="480.0" promptText="100690670-2" />
 
                         <Label layoutX="24.0" layoutY="150.0" text="Razón Social (3 a 80 caracteres):" />
-                        <TextField fx:id="txtRazonSocial" layoutX="250.0" layoutY="146.0" prefHeight="34.0" prefWidth="479.0" promptText="Chile Hardware Imports" />
+                        <TextField fx:id="textFieldRazonSocial" layoutX="250.0" layoutY="146.0" prefHeight="34.0" prefWidth="479.0" promptText="Chile Hardware Imports" />
 
                         <Label layoutX="24.0" layoutY="216.0" text="Teléfono de Contacto (9 dígitos):" />
-                        <TextField fx:id="txtTelefonoContacto" layoutX="250.0" layoutY="212.0" prefHeight="34.0" prefWidth="480.0" promptText="920563027" />
+                        <TextField fx:id="textFieldTelefonoContacto" layoutX="250.0" layoutY="212.0" prefHeight="34.0" prefWidth="480.0" promptText="920563027" />
 
-                        <Label fx:id="lblErrorProveedor" layoutX="24.0" layoutY="282.0" prefWidth="1086.0" text="" />
+                        <Label fx:id="buttonError" layoutX="24.0" layoutY="282.0" prefWidth="1086.0" text="" />
                     </children>
                 </Pane>
 
-                <Button fx:id="btnCancelar" layoutX="848.0" layoutY="528.0" mnemonicParsing="false" onAction="#cancelar" prefHeight="51.0" prefWidth="152.0" styleClass="buttonAccionModificar" text="Cancelar" />
-                <Button fx:id="btnGuardar" layoutX="1024.0" layoutY="528.0" mnemonicParsing="false" onAction="#guardarProveedor" prefHeight="51.0" prefWidth="152.0" styleClass="buttonAccionRegistrar" text="Registrar" />
+                <Button fx:id="buttonCancelarProveedor" layoutX="848.0" layoutY="528.0" mnemonicParsing="false" onAction="#cancelar" prefHeight="51.0" prefWidth="152.0" styleClass="buttonAccionModificar" text="Cancelar" />
+                <Button fx:id="buttonRegistrarProveedor" layoutX="1024.0" layoutY="528.0" mnemonicParsing="false" onAction="#guardarProveedor" prefHeight="51.0" prefWidth="152.0" styleClass="buttonAccionRegistrar" text="Registrar" />
 
-                <Label fx:id="lblStockPie" layoutX="24.0" layoutY="782.0" styleClass="labelIndicadoresPie" text="Stock - 0" />
-                <Label fx:id="lblValorTotalPie" layoutX="160.0" layoutY="782.0" styleClass="labelIndicadoresPie" text="Valor Total - $0" />
+                <Label fx:id="labelStockProveedor" layoutX="24.0" layoutY="782.0" styleClass="labelIndicadoresPie" text="Stock - 0" />
+                <Label fx:id="labelValorTotalProveedor" layoutX="160.0" layoutY="782.0" styleClass="labelIndicadoresPie" text="Valor Total - $0" />
             </children>
         </Pane>
     </center>

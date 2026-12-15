@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane maxHeight="960.0" maxWidth="1200.0" minHeight="960.0" minWidth="1200.0" prefHeight="960.0" prefWidth="1200.0" stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.socketcero.controller.componenteController">
+    <top>
+        <Pane prefHeight="134.0" prefWidth="1200.0" styleClass="paneEncabezado" BorderPane.alignment="CENTER">
+            <children>
+                <Label layoutX="33.0" layoutY="25.0" styleClass="labelEncabezado" text="Socket Cero">
+                    <font>
+                        <Font name="Cambria Math" size="12.0" />
+                    </font>
+                </Label>
+                <Button fx:id="buttonInicio" layoutX="451.0" layoutY="35.0" mnemonicParsing="false" onAction="#irAInicio" styleClass="buttonEncabezado" text="Inicio" />
+                <Button fx:id="buttonComponente" layoutX="695.0" layoutY="35.0" mnemonicParsing="false" onAction="#irAComponentes" styleClass="buttonEncabezado" text="Componentes" />
+                <Button fx:id="buttonProveedores" layoutX="938.0" layoutY="35.0" mnemonicParsing="false" onAction="#irAProveedores" styleClass="buttonEncabezado" text="Proveedores" />
+            </children>
+        </Pane>
+    </top>
+
+    <center>
+        <Pane prefHeight="826.0" prefWidth="1200.0" styleClass="paneContenido" BorderPane.alignment="CENTER">
+            <children>
+                <Label fx:id="lblTituloFormulario" layoutX="24.0" layoutY="14.0" styleClass="labelSeccion" text="Registrar componente" />
+                <Label layoutX="24.0" layoutY="62.0" styleClass="labelSeccionDescripcion" text="Complete los atributos comunes y los específicos del tipo seleccionado" />
+
+                <Pane layoutX="24.0" layoutY="102.0" prefHeight="258.0" prefWidth="1152.0" styleClass="paneSubSeccion">
+                    <children>
+                        <Label layoutX="18.0" layoutY="10.0" styleClass="labelSubSeccion" text="Datos comunes" />
+
+                        <Label fx:id="labelTipo" layoutX="18.0" layoutY="54.0" text="Tipo:" />
+                        <ComboBox fx:id="comboBoxTipo" layoutX="160.0" layoutY="50.0" onAction="#onTipoSeleccionado" prefHeight="30.0" prefWidth="360.0" styleClass="comboBoxTipoComponente" />
+
+                        <Label fx:id="labelCodigo" layoutX="570.0" layoutY="54.0" text="Código (varchar 7):" />
+                        <TextField fx:id="textFieldCodigo" layoutX="735.0" layoutY="50.0" prefHeight="30.0" prefWidth="390.0" promptText="CPU-001" />
+
+                        <Label fx:id="labelNombre" layoutX="18.0" layoutY="98.0" text="Nombre (máx. 30):" />
+                        <TextField fx:id="textFieldNombre" layoutX="160.0" layoutY="94.0" prefHeight="30.0" prefWidth="360.0" promptText="Ryzen 5 5500" />
+
+                        <Label fx:id="labelMarca" layoutX="570.0" layoutY="98.0" text="Marca (máx. 20):" />
+                        <TextField fx:id="textFieldMarca" layoutX="735.0" layoutY="94.0" prefHeight="30.0" prefWidth="390.0" promptText="AMD" />
+
+                        <Label fx:id="labelPrecioBase" layoutX="18.0" layoutY="142.0" text="Precio base ($):" />
+                        <TextField fx:id="textFieldPrecioBase" layoutX="160.0" layoutY="138.0" prefHeight="30.0" prefWidth="360.0" promptText="100000" />
+
+                        <Label fx:id="labelStock" layoutX="570.0" layoutY="142.0" text="Stock (&gt;= 0):" />
+                        <TextField fx:id="textFieldStock" layoutX="735.0" layoutY="138.0" prefHeight="30.0" prefWidth="390.0" promptText="3" />
+
+                        <Label fx:id="labelFecha" layoutX="18.0" layoutY="186.0" text="Fecha lanzamiento:" />
+                        <DatePicker fx:id="datePickerFechaLanzamiento" layoutX="160.0" layoutY="182.0" prefHeight="30.0" prefWidth="360.0" />
+
+                        <Label fx:id="labelEstado" layoutX="570.0" layoutY="186.0" text="Estado:" />
+                        <ComboBox fx:id="comboBoxEstado" layoutX="735.0" layoutY="182.0" prefHeight="30.0" prefWidth="390.0" styleClass="comboBoxTipoComponente" />
+
+                        <Label fx:id="labelProveedor" layoutX="18.0" layoutY="224.0" text="Proveedor:" />
+                        <ComboBox fx:id="comboBoxProveedor" layoutX="160.0" layoutY="220.0" prefHeight="28.0" prefWidth="775.0" styleClass="comboBoxTipoComponente" />
+                        <Button fx:id="buttonNuevoProveedor" layoutX="950.0" layoutY="218.0" mnemonicParsing="false" onAction="#abrirFormularioProveedor" prefHeight="32.0" prefWidth="175.0" styleClass="buttonAccionModificar" text="Nuevo proveedor" />
+                    </children>
+                </Pane>
+
+                <Pane fx:id="paneProcesador" disable="true" layoutX="24.0" layoutY="378.0" prefHeight="156.0" prefWidth="564.0" styleClass="paneSubSeccion">
+                    <children>
+                        <Label layoutX="18.0" layoutY="8.0" styleClass="labelSubSeccion" text="Procesador" />
+                        <Label fx:id="labelFrecuencia" layoutX="18.0" layoutY="48.0" text="Frecuencia MHz (&gt;= 512):" />
+                        <TextField fx:id="textFieldFrecuencia" layoutX="225.0" layoutY="44.0" prefWidth="315.0" promptText="4200" />
+                        <Label fx:id="labelCantidadNucleo" layoutX="18.0" layoutY="84.0" text="Cantidad de núcleos:" />
+                        <TextField fx:id="textFieldCantidadNucleo" layoutX="225.0" layoutY="80.0" prefWidth="315.0" promptText="6" />
+                        <Label fx:id="labelSocketCpu" layoutX="18.0" layoutY="120.0" text="Socket (máx. 20):" />
+                        <TextField fx:id="textFieldSocketCpu" layoutX="225.0" layoutY="116.0" prefWidth="315.0" promptText="AM4" />
+                    </children>
+                </Pane>
+
+                <Pane fx:id="panePlacaMadre" disable="true" layoutX="612.0" layoutY="378.0" prefHeight="156.0" prefWidth="564.0" styleClass="paneSubSeccion">
+                    <children>
+                        <Label layoutX="18.0" layoutY="8.0" styleClass="labelSubSeccion" text="Placa Madre" />
+                        <Label fx:id="labelSocketPlaca" layoutX="18.0" layoutY="48.0" text="Socket (máx. 20):" />
+                        <TextField fx:id="textFieldSocketPlaca" layoutX="225.0" layoutY="44.0" prefWidth="315.0" promptText="AM4" />
+                        <Label fx:id="labelTipoMemoriaPlacaMadre" layoutX="18.0" layoutY="84.0" text="Tipo de memoria:" />
+                        <ComboBox fx:id="comboBoxTipoMemoriaPlacaMadre" layoutX="225.0" layoutY="80.0" prefWidth="315.0" styleClass="comboBoxTipoComponente" />
+                        <Label fx:id="labelTamanioPlaca" layoutX="18.0" layoutY="120.0" text="Tamaño:" />
+                        <ComboBox fx:id="comboBoxTamanioPlacaMadre" layoutX="225.0" layoutY="116.0" prefWidth="315.0" styleClass="comboBoxTipoComponente" />
+                    </children>
+                </Pane>
+
+                <Pane fx:id="paneTarjetaGrafica" disable="true" layoutX="24.0" layoutY="550.0" prefHeight="156.0" prefWidth="564.0" styleClass="paneSubSeccion">
+                    <children>
+                        <Label layoutX="18.0" layoutY="8.0" styleClass="labelSubSeccion" text="Tarjeta Gráfica" />
+                        <Label fx:id="labelVram" layoutX="18.0" layoutY="48.0" text="VRAM GB (&gt; 0):" />
+                        <TextField fx:id="textFieldVram" layoutX="225.0" layoutY="44.0" prefWidth="315.0" promptText="8" />
+                        <Label fx:id="labelConsumo" layoutX="18.0" layoutY="84.0" text="Consumo mW (&gt; 0):" />
+                        <TextField fx:id="textfieldConsumo" layoutX="225.0" layoutY="80.0" prefWidth="315.0" promptText="75" />
+                        <Label fx:id="labelInterfaz" layoutX="18.0" layoutY="120.0" text="Interfaz:" />
+                        <ComboBox fx:id="comboBoxInterfaz" layoutX="225.0" layoutY="116.0" prefWidth="315.0" styleClass="comboBoxTipoComponente" />
+                    </children>
+                </Pane>
+
+                <Pane fx:id="paneMemoriaRam" disable="true" layoutX="612.0" layoutY="550.0" prefHeight="156.0" prefWidth="564.0" styleClass="paneSubSeccion">
+                    <children>
+                        <Label layoutX="18.0" layoutY="8.0" styleClass="labelSubSeccion" text="Memoria RAM" />
+                        <Label fx:id="labelCapacidad" layoutX="18.0" layoutY="48.0" text="Capacidad GB (&gt;= 1):" />
+                        <TextField fx:id="textFieldCapacidadRam" layoutX="225.0" layoutY="44.0" prefWidth="315.0" promptText="8" />
+                        <Label fx:id="labelVelocidad" layoutX="18.0" layoutY="84.0" text="Velocidad MHz (&gt;= 512):" />
+                        <TextField fx:id="textFieldVelocidadRam" layoutX="225.0" layoutY="80.0" prefWidth="315.0" promptText="2400" />
+                        <Label fx:id="labelTipoMemoriaRam" layoutX="18.0" layoutY="120.0" text="Tipo de memoria:" />
+                        <ComboBox fx:id="comboBoxTipoMemoriaRam" layoutX="225.0" layoutY="116.0" prefWidth="315.0" styleClass="comboBoxTipoComponente" />
+                    </children>
+                </Pane>
+
+                <Label fx:id="lblErrorComponente" layoutX="24.0" layoutY="724.0" prefWidth="790.0" text="" />
+                <Button fx:id="buttonCancelar" layoutX="848.0" layoutY="718.0" mnemonicParsing="false" onAction="#cancelar" prefHeight="51.0" prefWidth="152.0" styleClass="buttonAccionModificar" text="Cancelar" />
+                <Button fx:id="buttonRegistrar" layoutX="1024.0" layoutY="718.0" mnemonicParsing="false" onAction="#guardarComponente" prefHeight="51.0" prefWidth="152.0" styleClass="buttonAccionRegistrar" text="Registrar" />
+
+                <Label fx:id="labelStockComponente" layoutX="24.0" layoutY="782.0" styleClass="labelIndicadoresPie" text="Stock - 0" />
+                <Label fx:id="labelValorTotalComponente" layoutX="160.0" layoutY="782.0" styleClass="labelIndicadoresPie" text="Valor Total - $0" />
+            </children>
+        </Pane>
+    </center>
+</BorderPane>

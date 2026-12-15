@@ -128,8 +128,8 @@ public abstract class Componente implements Inventario {
             throw new IllegalArgumentException("El estado no puede estar vacío.");
         }
         estado = estado.trim().toUpperCase();
-        if (!estado.equals("REVISION") && !estado.equals("DISPONIBLE") && !estado.equals("VENDIDO")) {
-            throw new IllegalArgumentException("El estado debe ser revision, disponible o vendido.");
+        if (!estado.equals("INGRESADO") && !estado.equals("REVISION") && !estado.equals("DISPONIBLE") && !estado.equals("VENDIDO")) {
+            throw new IllegalArgumentException("El estado debe ser ingresado, revision, disponible o vendido.");
         }
         this.estado = estado;
     }

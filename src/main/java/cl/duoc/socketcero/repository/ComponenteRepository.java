@@ -85,6 +85,9 @@ public class ComponenteRepository {
                 resp = true;
             }
         } catch (SQLException ex) {
+            if (ex.getErrorCode() == 1451) {
+                throw new SQLException("No se puede eliminar: el proveedor tiene componentes asociados.");
+            }
             throw new SQLException("No se ha podido eliminar al proveedor, intente nuevamente más tarde (Error de Base de Datos)");
         }
 
@@ -162,12 +165,11 @@ public class ComponenteRepository {
     }
 
     public boolean agregarComponente(Componente c) throws SQLException {
+        if (!cumpleRestriccionActivo(c)) {
+            throw new SQLException("No se pueden agregar más instancias activas del tipo de componente.");
+        }
         boolean resp = false;
-        try (Connection cone = new Conexion().getCone() ) {
-            // comprobacion de los limites de inventario
-            if (!cumpleRestriccionActivo(c)) {
-                throw new SQLException("No se pueden agregar más instancias activas del tipo de componente.");
-            }
+        try (Connection cone = new Conexion().getCone()) {
 
             // aca se inserta la tabla padre (componente)
             String sql = """
@@ -671,7 +673,9 @@ public class ComponenteRepository {
             PreparedStatement ps = cone.prepareStatement(sql);
             ResultSet rs = ps.executeQuery();
 
-            cantidad = rs.getInt(1); //obtenemos la cantidad q es el primer y unico atributo q devuelve (porque solo devolvemos un count(*))
+            if (rs.next()) {
+                cantidad = rs.getInt(1);
+            } //Cambie, debido a que me daba error al intentar agregar, dandome como falla de bases de datos
 
         } catch (Exception e) {
             throw new SQLException("Hubo un error al revisa los componentes necesarios (Error de base de datos");
