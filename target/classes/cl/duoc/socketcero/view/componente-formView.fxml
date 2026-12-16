@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane maxHeight="960.0" maxWidth="1200.0" minHeight="960.0" minWidth="1200.0" prefHeight="960.0" prefWidth="1200.0" stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.socketcero.controller.ComponenteController">
+<BorderPane maxHeight="960.0" maxWidth="1200.0" minHeight="960.0" minWidth="1200.0" prefHeight="960.0" prefWidth="1200.0" stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.socketcero.controller.ComponenteController">
     <top>
         <Pane prefHeight="134.0" prefWidth="1200.0" styleClass="paneEncabezado" BorderPane.alignment="CENTER">
             <children>
@@ -34,7 +33,7 @@
                         <Label fx:id="labelTipo" layoutX="20.0" layoutY="49.0" styleClass="labelCampoFormulario" text="Tipo:" />
                         <ComboBox fx:id="comboBoxTipo" layoutX="174.0" layoutY="50.0" onAction="#onTipoSeleccionado" prefHeight="30.0" prefWidth="360.0" styleClass="comboBoxTipoComponente" />
 
-                        <Label fx:id="labelCodigo" layoutX="570.0" layoutY="49.0" styleClass="labelCampoFormulario" text="Código (varchar 7):" />
+                        <Label fx:id="labelCodigo" layoutX="570.0" layoutY="49.0" styleClass="labelCampoFormulario" text="Código (7  caracteres):" />
                         <TextField fx:id="textFieldCodigo" layoutX="735.0" layoutY="50.0" prefHeight="30.0" prefWidth="390.0" promptText="CPU-001" styleClass="textFieldFormulario" />
 
                         <Label fx:id="labelNombre" layoutX="20.0" layoutY="93.0" styleClass="labelCampoFormulario" text="Nombre (máx. 30):" />
@@ -43,10 +42,10 @@
                         <Label fx:id="labelMarca" layoutX="570.0" layoutY="93.0" styleClass="labelCampoFormulario" text="Marca (máx. 20):" />
                         <TextField fx:id="textFieldMarca" layoutX="735.0" layoutY="94.0" prefHeight="30.0" prefWidth="390.0" promptText="AMD" styleClass="textFieldFormulario" />
 
-                        <Label fx:id="labelPrecioBase" layoutX="20.0" layoutY="137.0" styleClass="labelCampoFormulario" text="Precio base ($):" />
+                        <Label fx:id="labelPrecioBase" layoutX="20.0" layoutY="137.0" styleClass="labelCampoFormulario" text="Precio base (min. $0):" />
                         <TextField fx:id="textFieldPrecioBase" layoutX="174.0" layoutY="138.0" prefHeight="30.0" prefWidth="360.0" promptText="100000" styleClass="textFieldFormulario" />
 
-                        <Label fx:id="labelStock" layoutX="570.0" layoutY="137.0" styleClass="labelCampoFormulario" text="Stock (Minimo 1):" />
+                        <Label fx:id="labelStock" layoutX="570.0" layoutY="137.0" styleClass="labelCampoFormulario" text="Stock (min. 1):" />
                         <TextField fx:id="textFieldStock" layoutX="735.0" layoutY="138.0" prefHeight="30.0" prefWidth="390.0" promptText="3" styleClass="textFieldFormulario" />
 
                         <Label fx:id="labelFecha" layoutX="18.0" layoutY="181.0" styleClass="labelCampoFormulario" text="Fecha lanzamiento:" />
@@ -64,7 +63,7 @@
                 <Pane fx:id="paneProcesador" disable="true" layoutX="24.0" layoutY="380.0" prefHeight="170.0" prefWidth="564.0" styleClass="paneSubSeccion">
                     <children>
                         <Label layoutX="18.0" layoutY="4.0" styleClass="labelSubSeccionFormulario" text="Procesador" />
-                        <Label fx:id="labelFrecuencia" layoutX="18.0" layoutY="42.0" styleClass="labelCampoFormulario" text="Frecuencia MHz (&gt;= 512):" />
+                        <Label fx:id="labelFrecuencia" layoutX="18.0" layoutY="42.0" styleClass="labelCampoFormulario" text="Frecuencia MHz (min. 512):" />
                         <TextField fx:id="textFieldFrecuencia" layoutX="225.0" layoutY="38.0" prefWidth="315.0" promptText="4200" styleClass="textFieldFormulario" />
                         <Label fx:id="labelCantidadNucleo" layoutX="18.0" layoutY="84.0" styleClass="labelCampoFormulario" text="Cantidad de núcleos:" />
                         <TextField fx:id="textFieldCantidadNucleo" layoutX="225.0" layoutY="80.0" prefWidth="315.0" promptText="6" styleClass="textFieldFormulario" />
@@ -88,9 +87,9 @@
                 <Pane fx:id="paneTarjetaGrafica" disable="true" layoutX="24.0" layoutY="558.0" prefHeight="177.0" prefWidth="564.0" styleClass="paneSubSeccion">
                     <children>
                         <Label layoutX="20.0" styleClass="labelSubSeccionFormulario" text="Tarjeta Gráfica" />
-                        <Label fx:id="labelVram" layoutX="18.0" layoutY="41.0" styleClass="labelCampoFormulario" text="VRAM GB (&gt; 0):" />
+                        <Label fx:id="labelVram" layoutX="18.0" layoutY="41.0" styleClass="labelCampoFormulario" text="VRAM GB (min. 1):" />
                         <TextField fx:id="textFieldVram" layoutX="225.0" layoutY="37.0" prefWidth="315.0" promptText="8" styleClass="textFieldFormulario" />
-                        <Label fx:id="labelConsumo" layoutX="18.0" layoutY="84.0" styleClass="labelCampoFormulario" text="Consumo mW (&gt; 0):" />
+                        <Label fx:id="labelConsumo" layoutX="18.0" layoutY="84.0" styleClass="labelCampoFormulario" text="Consumo mW (min.  1):" />
                         <TextField fx:id="textfieldConsumo" layoutX="225.0" layoutY="80.0" prefWidth="315.0" promptText="75" styleClass="textFieldFormulario" />
                         <Label fx:id="labelInterfaz" layoutX="18.0" layoutY="128.0" styleClass="labelCampoFormulario" text="Interfaz:" />
                         <ComboBox fx:id="comboBoxInterfaz" layoutX="225.0" layoutY="124.0" prefWidth="315.0" styleClass="comboBoxTipoComponente" />
@@ -100,9 +99,9 @@
                 <Pane fx:id="paneMemoriaRam" disable="true" layoutX="612.0" layoutY="558.0" prefHeight="177.0" prefWidth="564.0" styleClass="paneSubSeccion">
                     <children>
                         <Label layoutX="18.0" styleClass="labelSubSeccionFormulario" text="Memoria RAM" />
-                        <Label fx:id="labelCapacidad" layoutX="14.0" layoutY="42.0" styleClass="labelCampoFormulario" text="Capacidad GB (Mayor o igual a 1):" />
+                        <Label fx:id="labelCapacidad" layoutX="14.0" layoutY="42.0" styleClass="labelCampoFormulario" text="Capacidad GB (min. 1):" />
                         <TextField fx:id="textFieldCapacidadRam" layoutX="287.0" layoutY="37.0" prefHeight="41.0" prefWidth="253.0" promptText="8" styleClass="textFieldFormulario" />
-                        <Label fx:id="labelVelocidad" layoutX="18.0" layoutY="84.0" styleClass="labelCampoFormulario" text="Velocidad MHz (&gt;= 512):" />
+                        <Label fx:id="labelVelocidad" layoutX="18.0" layoutY="84.0" styleClass="labelCampoFormulario" text="Velocidad MHz (min. 512):" />
                         <TextField fx:id="textFieldVelocidadRam" layoutX="225.0" layoutY="80.0" prefWidth="315.0" promptText="2400" styleClass="textFieldFormulario" />
                         <Label fx:id="labelTipoMemoriaRam" layoutX="18.0" layoutY="127.0" styleClass="labelCampoFormulario" text="Tipo de memoria:" />
                         <ComboBox fx:id="comboBoxTipoMemoriaRam" layoutX="225.0" layoutY="123.0" prefWidth="315.0" styleClass="comboBoxTipoComponente" />
