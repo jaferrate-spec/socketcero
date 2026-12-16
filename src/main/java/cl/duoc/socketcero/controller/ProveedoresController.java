@@ -73,7 +73,7 @@ public class ProveedoresController extends NavegacionController {
     private void modificar() {
         Proveedor p = tableViewProveedor.getSelectionModel().getSelectedItem();
         if (p == null) {
-            alerta(Alert.AlertType.WARNING, "Selecciona un proveedor de la tabla.");
+            alerta(Alert.AlertType.WARNING, "Selecciona un proveedor de la tabla");
             return;
         }
         try {
@@ -89,16 +89,16 @@ public class ProveedoresController extends NavegacionController {
     private void eliminar() {
         Proveedor p = tableViewProveedor.getSelectionModel().getSelectedItem();
         if (p == null) {
-            alerta(Alert.AlertType.WARNING, "Selecciona un proveedor de la tabla.");
+            alerta(Alert.AlertType.WARNING, "Selecciona un proveedor de la tabla");
             return;
         }
 
-        if (confirmar("¿Eliminar al proveedor " + p.getRazonSocial() + " (" + p.getRut() + ")?")) {
+        if (confirmar("Eliminar al proveedor " + p.getRazonSocial() + " (" + p.getRut() + ")?")) {
             try {
                 if (repo.eliminarProveedor(p.getRut())) {
                     cargarTabla();
                 } else {
-                    alerta(Alert.AlertType.WARNING, "No se pudo eliminar el proveedor.");
+                    alerta(Alert.AlertType.WARNING, "No se pudo eliminar el proveedor");
                 }
             } catch (Exception e) {
                 alerta(Alert.AlertType.ERROR, e.getMessage());

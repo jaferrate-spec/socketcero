@@ -61,13 +61,10 @@ public class ProveedorController extends NavegacionController {
             String rut = textFieldRutEmpresa.getText().trim();
             String razonSocial = textFieldRazonSocial.getText().trim();
             String telefonoTexto = textFieldTelefonoContacto.getText().trim();
-            /*
-             * Se valida como texto antes de convertirlo: parsear directamente a int
-             * acepta longitudes distintas y no permite distinguir una entrada
-             * incompleta de un teléfono válido.
-             */
+
+
             if (!telefonoTexto.matches("[0-9]{9}")) {
-                throw new IllegalArgumentException("El teléfono debe ser un número de 9 dígitos.");
+                throw new IllegalArgumentException("El telefono debe ser un número de nueve dígitos");
             }
             int telefono = Integer.parseInt(telefonoTexto);
 
@@ -81,11 +78,11 @@ public class ProveedorController extends NavegacionController {
                     irAProveedores(event);
                 }
             } else {
-                buttonError.setText("No se pudo guardar el proveedor.");
+                buttonError.setText("No se pudo guardar el proveedor");
             }
 
         } catch (NumberFormatException e) {
-            buttonError.setText("El teléfono debe ser un número de 9 dígitos.");
+            buttonError.setText("El teléfono debe ser un número de nueve dígitos.");
         } catch (IllegalArgumentException e) {
             buttonError.setText(e.getMessage());
         } catch (SQLException e) {
@@ -104,7 +101,6 @@ public class ProveedorController extends NavegacionController {
     }
 
     public void configurarRetornoComponente(Parent vistaComponente, ComponenteController componenteController) {
-        // Estos datos solo se configuran al abrir el alta desde componentes; desde proveedores se mantiene la navegación normal.
         this.vistaComponente = vistaComponente;
         this.componenteController = componenteController;
     }

@@ -93,29 +93,26 @@ public class ComponentesController extends NavegacionController {
         comboBoxTipos.setOnAction(e -> aplicarFiltro());
         textFieldBusqueda.textProperty().addListener((obs, anterior, nuevo) -> aplicarFiltro());
 
-        // La tabla trabaja con una copia cargada al entrar; los cambios de texto solo recorren esa lista en memoria.
         cargarComponentes();
         aplicarFiltro();
     }
 
-    // Convierte cualquier valor a texto para mostrarlo en una celda
     private SimpleStringProperty texto(Object valor) {
         return new SimpleStringProperty(String.valueOf(valor));
     }
 
     private void configurarColumnas() {
-        // Columnas comunes a todos los componentes
         tableColumnCodigo.setCellValueFactory(fila -> texto(fila.getValue().getCodigo()));
         tableColumnTipo.setCellValueFactory(fila -> texto(nombreDelTipo(fila.getValue())));
         tableColumNombre.setCellValueFactory(fila -> texto(fila.getValue().getNombre()));
         tableColumMarca.setCellValueFactory(fila -> texto(fila.getValue().getMarca()));
+
         tableColumnProveedor.setCellValueFactory(fila -> texto(fila.getValue().getProveedor().getRut()));
         tableColumStock.setCellValueFactory(fila -> texto(fila.getValue().getStock()));
         tableColumnEstado.setCellValueFactory(fila -> texto(fila.getValue().getEstado()));
         tableColumnPrecioCalculado.setCellValueFactory(fila ->
                 texto(String.format("$%,.0f", fila.getValue().calcularPrecioFinal())));
 
-        // Columnas de Procesador (vacías si la fila es de otro tipo)
         tableColumnFrecuencia.setCellValueFactory(fila -> {
             if (fila.getValue() instanceof Procesador) {
                 Procesador p = (Procesador) fila.getValue();
@@ -138,7 +135,6 @@ public class ComponentesController extends NavegacionController {
             return texto("");
         });
 
-        // Columnas de Placa Madre
         tableColumnSocketPlacaMadre.setCellValueFactory(fila -> {
             if (fila.getValue() instanceof PlacaMadre) {
                 PlacaMadre p = (PlacaMadre) fila.getValue();
@@ -161,7 +157,6 @@ public class ComponentesController extends NavegacionController {
             return texto("");
         });
 
-        // Columnas de Tarjeta Gráfica
         tableColumnVram.setCellValueFactory(fila -> {
             if (fila.getValue() instanceof TarjetaGrafica) {
                 TarjetaGrafica t = (TarjetaGrafica) fila.getValue();
@@ -183,8 +178,6 @@ public class ComponentesController extends NavegacionController {
             }
             return texto("");
         });
-
-        // Columnas de Memoria RAM
         tableColumnCapacidad.setCellValueFactory(fila -> {
             if (fila.getValue() instanceof MemoriaRam) {
                 MemoriaRam r = (MemoriaRam) fila.getValue();
@@ -209,11 +202,15 @@ public class ComponentesController extends NavegacionController {
     }
 
     private String nombreDelTipo(Componente c) {
-        if (c instanceof Procesador) return "Procesador";
-        if (c instanceof PlacaMadre) return "Placa Madre";
-        if (c instanceof TarjetaGrafica) return "Tarjeta Gráfica";
-        if (c instanceof MemoriaRam) return "Memoria RAM";
-        return "Desconocido";
+        if (c instanceof Procesador)
+            return "Procesador";
+        if (c instanceof PlacaMadre)
+            return "Placa Madre";
+        if (c instanceof TarjetaGrafica)
+            return "Tarjeta Gráfica";
+        if (c instanceof MemoriaRam)
+            return "Memoria RAM";
+        return "Desconocido.";
     }
 
     private void aplicarFiltro() {
@@ -226,17 +223,10 @@ public class ComponentesController extends NavegacionController {
         }
         for (TableColumn<Componente, String> col : columnasPorTipo.get(i)) col.setVisible(true);
 
-        /*
-         * Tipo y texto se combinan con AND: una fila aparece solo si cumple ambos.
-         * La búsqueda acepta el código y los dos datos identificadores del proveedor,
-         * y se aplica sobre la lista cargada para no consultar MySQL por cada tecla.
-         */
         List<Componente> componentesFiltrados = new ArrayList<>();
         for (Componente componente : componentes) {
             boolean coincideTipo = i == 0 || nombreDelTipo(componente).equals(ETIQUETAS[i]);
-            boolean coincideBusqueda = componente.getCodigo().toLowerCase(Locale.ROOT).contains(busqueda)
-                    || componente.getProveedor().getRut().toLowerCase(Locale.ROOT).contains(busqueda)
-                    || componente.getProveedor().getRazonSocial().toLowerCase(Locale.ROOT).contains(busqueda);
+            boolean coincideBusqueda = componente.getCodigo().toLowerCase(Locale.ROOT).contains(busqueda) || componente.getProveedor().getRut().toLowerCase(Locale.ROOT).contains(busqueda) || componente.getProveedor().getRazonSocial().toLowerCase(Locale.ROOT).contains(busqueda);
             if (coincideTipo && coincideBusqueda) {
                 componentesFiltrados.add(componente);
             }
@@ -250,7 +240,7 @@ public class ComponentesController extends NavegacionController {
             componentes = repo.obtenerComponentes("todos");
         } catch (Exception e) {
             componentes.clear();
-            alerta(Alert.AlertType.ERROR, "No se pudieron cargar los componentes: " + e.getMessage());
+            alerta(Alert.AlertType.ERROR, "No se pudo cargar los componentes " + e.getMessage());
         }
     }
 
@@ -261,11 +251,6 @@ public class ComponentesController extends NavegacionController {
                 valorTotal += componente.calcularPrecioFinal(componente.getStock());
             }
         }
-        /*
-         * I4 pide el total del inventario, no solo el resultado que quedó visible
-         * tras buscar o filtrar. Se multiplica el precio calculado por el stock
-         * para representar el valor total de las unidades registradas.
-         */
         labelNumeroComponentes.setText("Componentes - " + componentes.size());
         labelValorTotal.setText(String.format("Valor Total - $%,.0f", valorTotal));
     }
@@ -283,7 +268,7 @@ public class ComponentesController extends NavegacionController {
     private void modificar() {
         Componente c = tableViewComponentes.getSelectionModel().getSelectedItem();
         if (c == null) {
-            alerta(Alert.AlertType.WARNING, "Selecciona un componente de la tabla.");
+            alerta(Alert.AlertType.WARNING, "Seleccione un componente de la tabla.");
             return;
         }
         try {
@@ -299,7 +284,7 @@ public class ComponentesController extends NavegacionController {
     private void eliminar() {
         Componente c = tableViewComponentes.getSelectionModel().getSelectedItem();
         if (c == null) {
-            alerta(Alert.AlertType.WARNING, "Selecciona un componente de la tabla.");
+            alerta(Alert.AlertType.WARNING, "Seleccione un componente de la tabla.");
             return;
         }
 
@@ -309,7 +294,7 @@ public class ComponentesController extends NavegacionController {
                     cargarComponentes();
                     aplicarFiltro();
                 } else {
-                    alerta(Alert.AlertType.WARNING, "No se pudo eliminar el componente.");
+                    alerta(Alert.AlertType.WARNING, "No se pudo eliminar el componente");
                 }
             } catch (Exception e) {
                 alerta(Alert.AlertType.ERROR, e.getMessage());

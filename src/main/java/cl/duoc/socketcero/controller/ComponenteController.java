@@ -89,11 +89,6 @@ public class ComponenteController extends NavegacionController {
         comboBoxTipo.getItems().addAll("Procesador", "Placa Madre", "Tarjeta Gráfica", "Memoria RAM");
         comboBoxEstado.getItems().addAll("INGRESADO", "REVISION", "DISPONIBLE", "VENDIDO");
         comboBoxEstado.setValue("INGRESADO");
-        /*
-         * La regla del modelo exige registrar en el primer estado. Se bloquea
-         * el selector en altas y se habilita solo al cargar un elemento existente
-         * para modificarlo.
-         */
         comboBoxEstado.setDisable(true);
         comboBoxTipoMemoriaPlacaMadre.getItems().addAll("DDR1", "DDR2", "DDR3", "DDR4", "DDR5");
         comboBoxTamanioPlacaMadre.getItems().addAll("ATX", "MICRO-ATX", "MINI-ITX", "E-ATX");
@@ -124,8 +119,8 @@ public class ComponenteController extends NavegacionController {
 
     public void cargarParaEditar(Componente c) {
         modoEdicion = true;
-        lblTituloFormulario.setText("Modifica componente");
-        buttonRegistrar.setText("Guardar cambio");
+        lblTituloFormulario.setText("Modificar componente");
+        buttonRegistrar.setText("Guardar cambios");
 
         textFieldCodigo.setText(c.getCodigo());
         textFieldNombre.setText(c.getNombre());
@@ -172,11 +167,6 @@ public class ComponenteController extends NavegacionController {
     }
 
     public void seleccionarProveedor(Proveedor proveedor) {
-        /*
-         * La vista de componente se conserva como raíz anterior de la escena.
-         * Al volver se añade el proveedor recién guardado y se selecciona aquí,
-         * sin reconstruir el formulario ni perder los datos que ya se ingresaron.
-         */
         comboBoxProveedor.getItems().add(proveedor);
         comboBoxProveedor.setValue(proveedor);
     }
@@ -219,7 +209,6 @@ public class ComponenteController extends NavegacionController {
     private void abrirFormularioProveedor(ActionEvent event) {
         try {
             Node origen = (Node) event.getSource();
-            // Se guarda la raíz actual antes de navegar; el formulario proveedor la devolverá al terminar o cancelar.
             Parent vistaComponente = origen.getScene().getRoot();
             FXMLLoader loader = cambiarPantalla(origen, "proveedor-formView.fxml");
             ProveedorController formulario = loader.getController();
@@ -278,17 +267,17 @@ public class ComponenteController extends NavegacionController {
             if (ok) {
                 irAComponentes(event);
             } else {
-                lblErrorComponente.setText("No se pudo guardar el componente.");
+                lblErrorComponente.setText("No se pudo guardar el componente");
             }
 
         } catch (NumberFormatException e) {
-            lblErrorComponente.setText("Precio, stock y los datos técnicos deben ser números válidos.");
+            lblErrorComponente.setText("Precio, stock y los datos técnicos deben ser números validos.");
         } catch (IllegalArgumentException e) {
             lblErrorComponente.setText(e.getMessage());
         } catch (SQLException e) {
             lblErrorComponente.setText(e.getMessage());
         } catch (Exception e) {
-        lblErrorComponente.setText("Error inesperado: " + e.getMessage());
+        lblErrorComponente.setText("Error inesperado " + e.getMessage());
         }
     }
 

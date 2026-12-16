@@ -57,7 +57,6 @@ public class InicioController extends NavegacionController {
                     valorTotal += c.calcularPrecioFinal(c.getStock());
                 }
 
-                // para las barras solo cuentan los componentes activos (no vendidos)
                 if (!"VENDIDO".equalsIgnoreCase(c.getEstado())) {
                     if (c instanceof Procesador) procesadores++;
                     else if (c instanceof PlacaMadre) placas++;
@@ -80,7 +79,7 @@ public class InicioController extends NavegacionController {
             llenarBarra(progressBarMemoriaRam, memorias, LIMITE_MEMORIAS_RAM);
 
         } catch (Exception e) {
-            mostrarError("No se pudieron cargar los datos del inventario: " + e.getMessage());
+            mostrarError( e.getMessage());
         }
     }
 
