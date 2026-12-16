@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane maxHeight="960" maxWidth="1200" minHeight="960" minWidth="1200" prefHeight="960.0" prefWidth="1200.0" stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.socketcero.controller.ProveedoresController">
+<BorderPane maxHeight="960" maxWidth="1200" minHeight="960" minWidth="1200" prefHeight="960.0" prefWidth="1200.0" stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.socketcero.controller.ProveedoresController">
     <top>
         <Pane prefHeight="200.0" prefWidth="200.0" styleClass="paneEncabezado" BorderPane.alignment="CENTER">
             <children>
@@ -34,8 +35,8 @@
                 <Button fx:id="buttonRegistrarProveedores" layoutX="20.0" layoutY="762.0" mnemonicParsing="false" onAction="#registrarNuevo" prefHeight="51.0" prefWidth="152.0" styleClass="buttonAccionRegistrar" text="Registrar" />
                 <Button fx:id="buttonModificarProveedor" layoutX="187.0" layoutY="762.0" mnemonicParsing="false" onAction="#modificar" prefHeight="51.0" prefWidth="239.0" styleClass="buttonAccionModificar" text="Visualizar / Modificar" />
                 <Button fx:id="buttonEliminarProveedor" layoutX="442.0" layoutY="762.0" mnemonicParsing="false" onAction="#eliminar" prefHeight="51.0" prefWidth="152.0" styleClass="buttonAccionEliminar" text="Eliminar" />
-                <Label fx:id="labelStock" layoutX="856.0" layoutY="771.0" styleClass="labelIndicadoresPie" text="Stock - 0" />
-                <Label fx:id="labelValorTotal" layoutX="1036.0" layoutY="771.0" styleClass="labelIndicadoresPie" text="Valor Total - $0" />
+                <Label fx:id="labelStock" layoutX="699.0" layoutY="772.0" styleClass="labelIndicadoresPie" text="Stock - 0" />
+                <Label fx:id="labelValorTotal" layoutX="879.0" layoutY="772.0" styleClass="labelIndicadoresPie" text="Valor Total - $0" />
             </children></Pane>
     </center>
 </BorderPane>

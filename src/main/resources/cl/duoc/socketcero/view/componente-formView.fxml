@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane maxHeight="960.0" maxWidth="1200.0" minHeight="960.0" minWidth="1200.0" prefHeight="960.0" prefWidth="1200.0" stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.socketcero.controller.ComponenteController">
+<BorderPane maxHeight="960.0" maxWidth="1200.0" minHeight="960.0" minWidth="1200.0" prefHeight="960.0" prefWidth="1200.0" stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.socketcero.controller.ComponenteController">
     <top>
         <Pane prefHeight="134.0" prefWidth="1200.0" styleClass="paneEncabezado" BorderPane.alignment="CENTER">
             <children>
@@ -109,8 +110,8 @@
                 </Pane>
 
                 <Label fx:id="lblErrorComponente" layoutX="24.0" layoutY="724.0" prefWidth="790.0" text="" />
-                <Button fx:id="buttonCancelar" layoutX="848.0" layoutY="718.0" mnemonicParsing="false" onAction="#cancelar" prefHeight="51.0" prefWidth="152.0" styleClass="buttonAccionModificar" text="Cancelar" />
-                <Button fx:id="buttonRegistrar" layoutX="1024.0" layoutY="718.0" mnemonicParsing="false" onAction="#guardarComponente" prefHeight="51.0" prefWidth="152.0" styleClass="buttonAccionRegistrar" text="Registrar" />
+                <Button fx:id="buttonCancelar" layoutX="684.0" layoutY="718.0" mnemonicParsing="false" onAction="#cancelar" prefHeight="51.0" prefWidth="152.0" styleClass="buttonAccionModificar" text="Cancelar" />
+                <Button fx:id="buttonRegistrar" layoutX="847.0" layoutY="718.0" mnemonicParsing="false" onAction="#guardarComponente" prefHeight="51.0" prefWidth="329.0" styleClass="buttonAccionRegistrar" text="Registrar" />
 
                 <Label fx:id="labelStockComponente" layoutX="24.0" layoutY="782.0" styleClass="labelIndicadoresPie" text="Stock - 0" />
                 <Label fx:id="labelValorTotalComponente" layoutX="160.0" layoutY="782.0" styleClass="labelIndicadoresPie" text="Valor Total - $0" />
