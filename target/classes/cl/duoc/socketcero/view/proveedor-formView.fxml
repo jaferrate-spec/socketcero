@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane maxHeight="960.0" maxWidth="1200.0" minHeight="960.0" minWidth="1200.0" prefHeight="960.0" prefWidth="1200.0" stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.socketcero.controller.ProveedorController">
+<BorderPane maxHeight="960.0" maxWidth="1200.0" minHeight="960.0" minWidth="1200.0" prefHeight="600.0" prefWidth="1200.0" stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.socketcero.controller.ProveedorController">
     <top>
         <Pane prefHeight="134.0" prefWidth="1200.0" styleClass="paneEncabezado" BorderPane.alignment="CENTER">
             <children>
@@ -22,23 +22,23 @@
     </top>
 
     <center>
-        <Pane prefHeight="960.0" prefWidth="1200.0" styleClass="paneContenido" BorderPane.alignment="CENTER">
+        <Pane prefHeight="649.0" prefWidth="1200.0" styleClass="paneContenido" BorderPane.alignment="CENTER">
             <children>
                 <Label fx:id="lblTituloFormulario" layoutX="24.0" layoutY="14.0" styleClass="labelSeccion" text="Registrar proveedor" />
-                <Label layoutX="24.0" layoutY="62.0" styleClass="labelSeccionDescripcion" text="Datos de identificación y contacto del proveedor" />
+                <Label layoutX="24.0" layoutY="71.0" styleClass="labelSeccionDescripcion" text="Datos de identificación y contacto del proveedor" />
 
                 <Pane layoutX="24.0" layoutY="120.0" prefHeight="380.0" prefWidth="1152.0" styleClass="paneSubSeccion">
                     <children>
-                        <Label layoutX="24.0" layoutY="18.0" styleClass="labelSubSeccion" text="Datos del proveedor" />
+                        <Label layoutX="24.0" layoutY="14.0" styleClass="labelSeccion" text="Datos del proveedor" />
 
-                        <Label layoutX="24.0" layoutY="84.0" text="RUT Empresa:" />
-                        <TextField fx:id="textFieldRutEmpresa" layoutX="250.0" layoutY="80.0" prefHeight="34.0" prefWidth="480.0" promptText="100690670-2" />
+                        <Label layoutX="24.0" layoutY="84.0" styleClass="labelCampoFormulario" text="RUT Empresa:" />
+                        <TextField fx:id="textFieldRutEmpresa" layoutX="289.0" layoutY="80.0" prefHeight="34.0" prefWidth="480.0" promptText="100690670-2" styleClass="textFieldFormulario" />
 
-                        <Label layoutX="24.0" layoutY="150.0" text="Razón Social (3 a 80 caracteres):" />
-                        <TextField fx:id="textFieldRazonSocial" layoutX="250.0" layoutY="146.0" prefHeight="34.0" prefWidth="479.0" promptText="Chile Hardware Imports" />
+                        <Label layoutX="24.0" layoutY="150.0" styleClass="labelCampoFormulario" text="Razón Social (3 a 80 caracteres):" />
+                        <TextField fx:id="textFieldRazonSocial" layoutX="289.0" layoutY="146.0" prefHeight="34.0" prefWidth="479.0" promptText="Chile Hardware Imports" styleClass="textFieldFormulario" />
 
-                        <Label layoutX="24.0" layoutY="216.0" text="Teléfono de Contacto (9 dígitos):" />
-                        <TextField fx:id="textFieldTelefonoContacto" layoutX="250.0" layoutY="212.0" prefHeight="34.0" prefWidth="480.0" promptText="920563027" />
+                        <Label layoutX="24.0" layoutY="216.0" styleClass="labelCampoFormulario" text="Teléfono de Contacto (9 dígitos):" />
+                        <TextField fx:id="textFieldTelefonoContacto" layoutX="289.0" layoutY="212.0" prefHeight="34.0" prefWidth="480.0" promptText="920563027" styleClass="textFieldFormulario" />
 
                         <Label fx:id="buttonError" layoutX="24.0" layoutY="282.0" prefWidth="1086.0" text="" />
                     </children>

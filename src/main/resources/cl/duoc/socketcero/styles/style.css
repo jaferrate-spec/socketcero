@@ -14,6 +14,7 @@
 }
 
 .buttonEncabezado {
+    -fx-font-family: "Dubai";
     -fx-pref-width: 232px;
     -fx-pref-height: 65px;
     -fx-border-color: transparent;
@@ -22,8 +23,7 @@
     -fx-background-color: #FFFFFF;
     -fx-text-fill: #1C0707;
     -fx-font-size: 20px;
-    -fx-font-weight: semibold;
-    -fx-font-family: "Dubai";
+    -fx-font-weight: bold;
 }
 
 .buttonAccionRegistrar {
@@ -32,9 +32,12 @@
     -fx-background-radius: 0px;
     -fx-background-color: #1C0707;
     -fx-text-fill: #FFFFFF;
-    -fx-font-size: 20px;
-    -fx-font-weight: semibold;
+}
+
+.buttonAccionRegistrar .text {
     -fx-font-family: "Dubai";
+    -fx-font-size: 20px;
+    -fx-font-weight: 800;
 }
 
 .buttonAccionModificar {
@@ -43,21 +46,27 @@
     -fx-background-radius: 0px;
     -fx-background-color: transparent;
     -fx-text-fill: #1C0707;
-    -fx-font-size: 20px;
-    -fx-font-weight: semibold;
+}
+
+.buttonAccionModificar .text {
     -fx-font-family: "Dubai";
+    -fx-font-size: 20px;
+    -fx-font-weight: 800;
     -fx-underline: true;
 }
 
 .buttonAccionEliminar {
+    -fx-font-family: "Dubai";
     -fx-border-color: transparent;
     -fx-border-radius: 0px;
     -fx-background-radius: 0px;
     -fx-background-color: #A30A0D;
     -fx-text-fill: #FFFFFF;
+}
+
+.buttonAccionEliminar .text {
     -fx-font-size: 20px;
-    -fx-font-weight: semibold;
-    -fx-font-family: "Dubai";
+    -fx-font-weight: 800;
 }
 
 .labelSeccion {
@@ -76,25 +85,52 @@
     -fx-font-size: 24px;
 }
 
+.labelSubSeccionFormulario {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
 .paneSubSeccion {
     -fx-background-color: #FFFFFF;
 }
 
 .paneContenido {
-    -fx-background-color: #D9D9D9;
+    -fx-background-color: #f5f4f4;
     -fx-fill: #D9D9D9;
     -fx-font-family: "Dubai";
 }
 
 .labelIndicadorSubSeccion {
     -fx-text-fill: #0F1B3D;
-    -fx-font-size: 86px;
+    -fx-font-size: 56px;
     -fx-font-weight: bold;
 }
 
 .labelNombreComponenteIndicador {
     -fx-font-size: 18px;
     -fx-font-weight: bold;
+}
+
+.labelCampoFormulario {
+    -fx-font-size: 18px;
+    -fx-font-weight: 400;
+}
+
+.textFieldFormulario {
+    -fx-border-radius: 0;
+    -fx-border-color: #D9D9D9;
+    -fx-border-width: .5px;
+    -fx-font-size: 16px;
+    -fx-background-color: #FFFFFF;
+}
+
+.labelError {
+    -fx-border-radius: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-font-size: 24px;
+    -fx-background-color: transparent;
+    -fx-text-fill: #A30A0D;
 }
 
 /* desde aca abajo el codigo fue hecho con ayuda de herramientas externas!!! fue revisado y comprobado por mi y modificado en ciertos aspectos */
@@ -144,25 +180,33 @@
     -fx-font-smoothing-type: gray;
 }
 
+.textFieldBuscar {
+    -fx-border-radius: 0;
+    -fx-border-color: #D9D9D9;
+    -fx-border-width: 1px;
+    -fx-font-size: 16px;
+    -fx-background-color: #FFFFFF;
+}
+
 .comboBoxTipoComponente {
-    -fx-background-color: #D9D9D9;
+    -fx-background-color: #FFFFFF;
     -fx-background-insets: 0;
     -fx-background-radius: 0;
-    -fx-border-color: transparent;
-    -fx-border-width: 0;
+    -fx-border-color: #D9D9D9;
+    -fx-border-width: 1px;
     -fx-border-radius: 0;
-    -fx-padding: 0;
+    -fx-padding: 0px;
     -fx-font-family: "Dubai";
     -fx-font-size: 13px;
 }
 
 .comboBoxTipoComponente > .list-cell {
-    -fx-background-color: transparent;
+    -fx-background-color: #FFFFFF;
     -fx-background-insets: 0;
     -fx-background-radius: 0;
     -fx-text-fill: #595959;
     -fx-font-family: "Dubai";
-    -fx-font-size: 13px;
+    -fx-font-size: 16px;
     -fx-padding: 4px 8px;
 }
 
@@ -179,17 +223,17 @@
 }
 
 .comboBoxTipoComponente .combo-box-popup > .list-view {
-    -fx-background-color: #D9D9D9;
+    -fx-background-color: #FFFFFF;
     -fx-background-insets: 0;
     -fx-background-radius: 0;
-    -fx-border-color: #BFBFBF;
+    -fx-border-color: #D9D9D9;
     -fx-border-width: 1px;
     -fx-border-radius: 0;
     -fx-effect: none;
 }
 
 .comboBoxTipoComponente .combo-box-popup .list-cell {
-    -fx-background-color: #D9D9D9;
+    -fx-background-color: #FFFFFF;
     -fx-text-fill: #595959;
     -fx-font-family: "Dubai";
     -fx-font-size: 13px;
@@ -203,11 +247,11 @@
 }
 
 .tableViewComponentes {
-    -fx-background-color: #D9D9D9;
+    -fx-background-color: #FFFFFF;
     -fx-background-insets: 0;
     -fx-background-radius: 0;
-    -fx-border-color: #BFBFBF;
-    -fx-border-width: 1px;
+    -fx-border-color: #D9D9D9;
+    -fx-border-width: 2px;
     -fx-border-radius: 0;
     -fx-padding: 0;
     -fx-font-family: "Dubai";
@@ -232,42 +276,41 @@
     -fx-background-color: transparent;
     -fx-background-insets: 0;
     -fx-background-radius: 0;
-    -fx-border-color: transparent #374151 transparent transparent;
-    -fx-border-width: 0 1px 0 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0px;
     -fx-size: 32px;
-    -fx-padding: 0 8px;
-
+    -fx-padding: 16px;
 }
 
 .tableViewComponentes .column-header .label {
     -fx-text-fill: #FFFFFF;
     -fx-font-family: "Dubai";
-    -fx-font-size: 13px;
+    -fx-font-size: 16px;
     -fx-font-weight: bold;
     -fx-alignment: CENTER_LEFT;
 }
 
 .tableViewComponentes .table-row-cell {
-    -fx-background-color: #D9D9D9;
+    -fx-background-color: #FFFFFF;
     -fx-background-insets: 0;
     -fx-border-color: transparent transparent #BFBFBF transparent;
     -fx-border-width: 0 0 1px 0;
     -fx-cell-size: 28px;
 }
 
-.tableViewComponentes .table-row-cell:odd {
+/* .tableViewComponentes .table-row-cell:odd {
     -fx-background-color: #E2E2E2;
-}
+} */
 
 .tableViewComponentes .table-row-cell:empty {
-    -fx-background-color: #D9D9D9;
+    -fx-background-color: #FFFFFF;
     -fx-border-color: transparent;
 }
 
 .tableViewComponentes .table-cell {
     -fx-text-fill: #595959;
     -fx-font-family: "Dubai";
-    -fx-font-size: 13px;
+    -fx-font-size: 16px;
     -fx-border-color: transparent;
     -fx-padding: 0 8px;
     -fx-alignment: CENTER_LEFT;
@@ -288,7 +331,8 @@
 .tableViewComponentes .placeholder .label {
     -fx-text-fill: #595959;
     -fx-font-family: "Dubai";
-    -fx-font-size: 13px;
+    -fx-font-size: 18px;
+    -fx-font-weight: 800;
 }
 
 .tableViewComponentes .corner {

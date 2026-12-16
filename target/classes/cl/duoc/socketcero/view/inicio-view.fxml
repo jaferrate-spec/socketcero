@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="960.0" prefWidth="1200.0" stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.socketcero.controller.InicioController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="960.0" prefWidth="1200.0" stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.socketcero.controller.InicioController">
    <top>
       <Pane prefHeight="200.0" prefWidth="200.0" styleClass="paneEncabezado" BorderPane.alignment="CENTER">
          <children>
@@ -20,25 +21,25 @@
       </Pane>
    </top>
    <center>
-      <Pane prefHeight="200.0" prefWidth="200.0" styleClass="paneContenido" BorderPane.alignment="CENTER">
+      <Pane prefHeight="200.0" prefWidth="200.0" styleClass="paneSubSeccion" BorderPane.alignment="CENTER">
          <children>
             <Label layoutX="19.0" layoutY="14.0" styleClass="labelSeccion" text="Resumen de inventario" />
             <Label layoutX="23.0" layoutY="70.0" styleClass="labelSeccionDescripcion" text="Estado de componentes y proveedores" />
-            <Pane layoutX="23.0" layoutY="120.0" prefHeight="288.0" prefWidth="342.0" styleClass="paneSubSeccion">
+            <Pane layoutX="23.0" layoutY="120.0" prefHeight="288.0" prefWidth="342.0" styleClass="paneContenido">
                <children>
                   <Label layoutX="14.0" layoutY="7.0" styleClass="labelSubSeccion" text="Proveedores" />
-                  <Label fx:id="labelNumeroProveedores" layoutX="148.0" layoutY="76.0" styleClass="labelIndicadorSubSeccion" text="0" />
                </children>
             </Pane>
-            <Pane layoutX="397.0" layoutY="120.0" prefHeight="288.0" prefWidth="776.0" styleClass="paneSubSeccion">
+            <Pane layoutX="397.0" layoutY="120.0" prefHeight="288.0" prefWidth="776.0" styleClass="paneContenido">
                <children>
                   <Label layoutX="14.0" layoutY="7.0" styleClass="labelSubSeccion" text="Componentes" />
-                  <Label fx:id="labelNumeroComponentes" layoutX="148.0" layoutY="76.0" styleClass="labelIndicadorSubSeccion" text="0" />
-                  <Label layoutX="365.0" layoutY="7.0" styleClass="labelSubSeccion" text="Valor Total" />
-                  <Label fx:id="labelNumeroValorTotal" layoutX="357.0" layoutY="76.0" prefHeight="152.0" prefWidth="413.0" styleClass="labelIndicadorSubSeccion" text="0" wrapText="true" />
+                  <Label fx:id="labelNumeroComponentes" layoutX="93.0" layoutY="87.0" styleClass="labelIndicadorSubSeccion" text="0" />
+                  <Label layoutX="207.0" layoutY="7.0" styleClass="labelSubSeccion" text="Valor Total" />
+                  <Label fx:id="labelNumeroValorTotal" layoutX="247.0" layoutY="87.0" prefHeight="101.0" prefWidth="509.0" styleClass="labelIndicadorSubSeccion" text="\$ 0" wrapText="true" />
+                  <Label fx:id="labelNumeroProveedores" layoutX="-234.0" layoutY="87.0" styleClass="labelIndicadorSubSeccion" text="0" />
                </children>
             </Pane>
-            <Pane layoutX="24.0" layoutY="436.0" prefHeight="303.0" prefWidth="1150.0" styleClass="paneSubSeccion">
+            <Pane layoutX="24.0" layoutY="436.0" prefHeight="303.0" prefWidth="1150.0" styleClass="paneContenido">
                <children>
                   <Label layoutX="7.0" layoutY="7.0" prefHeight="44.0" prefWidth="134.0" styleClass="labelSubSeccion" text="Stock Actual" />
                   <Label layoutX="14.0" layoutY="51.0" prefHeight="44.0" prefWidth="123.0" styleClass="labelNombreComponenteIndicador" text="Procesadores" />
